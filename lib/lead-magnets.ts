@@ -27,7 +27,7 @@ const PFAS: LeadMagnet = {
 const GENERIC: LeadMagnet = {
   path: "/downloads/OldBloodNewLife_FreeChapter_Ch14.pdf",
   headline: "Read a Free Chapter of Old Blood, New Life",
-  sub: "Chapter 14, \"Running the Clock Backward,\" on whether plasma exchange can slow biological aging. Free with The Apheresis Report, a monthly email on the science of the blood.",
+  sub: "Chapter 14, \"Running the Clock Backward,\" on whether plasma exchange can slow biological aging. Free with The Apheresis Report, an email on the science of the blood.",
   button: "Send Me the Chapter",
 }
 
