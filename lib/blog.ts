@@ -61,6 +61,38 @@ export interface Post {
 
 const postsDirectory = path.join(process.cwd(), "content/posts")
 
+/**
+ * Scheduled publishing.
+ *
+ * A post whose frontmatter `date` is in the future stays invisible until that
+ * date arrives in PACIFIC time, which is the timezone every date on this site
+ * is written and displayed in. The server runs in UTC, so comparing Date
+ * objects would publish a post up to eight hours early.
+ *
+ * en-CA formats as YYYY-MM-DD, the same shape as the frontmatter value, so the
+ * comparison is a plain string compare and there is no timezone arithmetic to
+ * get wrong.
+ *
+ * Nothing re-reads the filesystem on its own, so the routes that list or render
+ * posts also export `revalidate`. That is what makes a post go live on its date
+ * without a commit. See app/(main)/blog/page.tsx.
+ */
+function pacificToday(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date())
+}
+
+export function isPublished(date: string): boolean {
+  // A post with no date is a malformed file, not a scheduled one: show it
+  // rather than hiding it silently.
+  if (!date) return true
+  return date.slice(0, 10) <= pacificToday()
+}
+
 function parseFrontmatter(fileContent: string): {
   frontmatter: PostFrontmatter
   content: string
@@ -157,6 +189,7 @@ export function getAllPosts(): Post[] {
 
       return { slug, frontmatter, content, readTime }
     })
+    .filter((post) => isPublished(post.frontmatter.date))
     .sort(
       (a, b) =>
         new Date(b.frontmatter.date).getTime() -
@@ -176,6 +209,13 @@ export function getPostBySlug(slug: string): Post | null {
   const fileContents = fs.readFileSync(fullPath, "utf8")
   const { frontmatter, content } = parseFrontmatter(fileContents)
   const readTime = calculateReadTime(content)
+
+  // A scheduled post is treated as not existing yet, so /blog/<slug> 404s
+  // until its date. generateStaticParams never prerenders it, and the route's
+  // dynamicParams + revalidate render it on the first request after the date.
+  if (!isPublished(frontmatter.date)) {
+    return null
+  }
 
   return { slug, frontmatter, content, readTime }
 }

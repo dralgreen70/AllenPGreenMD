@@ -8,6 +8,17 @@ import { NewsletterInline } from "@/components/newsletter-inline"
 import { BookCallout } from "@/components/book-callout"
 import { discoveryHref } from "@/lib/links"
 
+/**
+ * Scheduled publishing. generateStaticParams below only returns published
+ * slugs, so a future-dated post is never prerendered. dynamicParams (true by
+ * default, explicit here because the whole scheme depends on it) lets the
+ * unknown slug render on request: before its date getPostBySlug returns null
+ * and the route 404s, after its date it renders. revalidate keeps that result
+ * from being cached past the window. See lib/blog.ts.
+ */
+export const revalidate = 900
+export const dynamicParams = true
+
 export async function generateStaticParams() {
   const posts = getAllPosts()
   return posts.map((p) => ({ slug: p.slug }))

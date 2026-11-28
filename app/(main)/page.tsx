@@ -36,6 +36,10 @@ import { ResearchPreview } from "@/components/research-preview"
 import { BlogSection } from "@/components/blog-section"
 import { CTASection } from "@/components/cta-section"
 
+// Scheduled publishing: BlogSection lists the latest three posts, so this page
+// needs the same revalidate window as the blog routes. See lib/blog.ts.
+export const revalidate = 900
+
 export default function Home() {
   return (
     <>

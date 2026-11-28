@@ -1,6 +1,11 @@
 import { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/blog'
 
+// Scheduled publishing: a future-dated post is absent from getAllPosts until
+// its date, so the sitemap needs the same revalidate window as the blog routes
+// to pick it up without a deploy. See lib/blog.ts.
+export const revalidate = 900
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://allenpgreenmd.com'
 

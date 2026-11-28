@@ -1,0 +1,50 @@
+name: Scheduled publish
+
+# Posts dated in the future are hidden until their date arrives in Pacific time
+# (see lib/blog.ts). The blog routes carry `revalidate = 900`, which is the
+# primary mechanism. This daily rebuild is the backstop: a fresh build
+# prerenders a newly due post even if the route cache held on to its 404.
+#
+# One-time setup. In Vercel: Settings -> Git -> Deploy Hooks, create a hook on
+# branch `main`, copy the URL. In GitHub: Settings -> Secrets and variables ->
+# Actions -> New repository secret, name it VERCEL_DEPLOY_HOOK_URL, paste the
+# URL. Until that secret exists this workflow exits successfully and does
+# nothing, so it will not send failure mail.
+#
+# Note: GitHub disables scheduled workflows in a repository with 60 days of no
+# activity. If commits ever stop for that long, re-enable it in the Actions tab.
+
+on:
+  schedule:
+    # 13:00 and 14:00 UTC covers 6 AM Pacific in both daylight and standard
+    # time. Running twice is harmless: a rebuild with nothing newly due
+    # produces the same site.
+    - cron: "0 13,14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          set -u
+          if [ -z "${HOOK_URL}" ]; then
+            echo "VERCEL_DEPLOY_HOOK_URL is not set. Skipping."
+            exit 0
+          fi
+          status=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "${HOOK_URL}")
+          echo "Deploy hook responded with HTTP ${status}"
+          case "${status}" in
+            2*) echo "Rebuild queued." ;;
+            *) echo "::error::Deploy hook did not accept the request (HTTP ${status})"; exit 1 ;;
+          esac

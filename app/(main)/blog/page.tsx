@@ -30,6 +30,16 @@ export const metadata: Metadata = {
   },
 }
 
+/**
+ * Scheduled publishing: this page is prerendered, so without a revalidate
+ * window a post dated in the future would stay hidden until the next deploy.
+ * Fifteen minutes is the longest a newly due post waits to show up here.
+ * The same export is on the post route, the sitemap and the home page, and a
+ * daily deploy hook rebuilds the site as a backstop
+ * (.github/workflows/scheduled-publish.yml). See lib/blog.ts.
+ */
+export const revalidate = 900
+
 function formatDate(dateStr: string): string {
   const d = new Date(dateStr + "T00:00:00")
   return d
