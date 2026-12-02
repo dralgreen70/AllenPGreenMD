@@ -1,11 +1,18 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { BOOK, BOOK_COVER_LARGE, RETAIL_URL, REVIEW_URL } from "@/lib/book"
+import {
+  BOOK,
+  BOOK_COVER_LARGE,
+  KINDLE,
+  KINDLE_URL,
+  RETAIL_URL,
+  REVIEW_URL,
+} from "@/lib/book"
 import { BookBuyLink } from "@/components/book-buy-link"
 
 const DESCRIPTION =
-  "A new book on the history and science of therapeutic plasma exchange, by Allen P. Green, MD and Dobri Kiprov, MD. Paperback, $18.99, out now."
+  "A new book on the history and science of therapeutic plasma exchange, by Allen P. Green, MD and Dobri Kiprov, MD. Paperback $18.99 and Kindle $9.99, out now."
 
 export const metadata: Metadata = {
   title: "Old Blood, New Life | Dr. Green",
@@ -74,6 +81,32 @@ export default function BookPage() {
       // Structured data should name the actual retailer, not the redirect.
       url: RETAIL_URL,
     },
+    workExample: [
+      {
+        "@type": "Book",
+        bookFormat: "https://schema.org/Paperback",
+        isbn: BOOK.isbn,
+        numberOfPages: BOOK.pages,
+        offers: {
+          "@type": "Offer",
+          price: BOOK.price,
+          priceCurrency: BOOK.priceCurrency,
+          availability: "https://schema.org/InStock",
+          url: RETAIL_URL,
+        },
+      },
+      {
+        "@type": "Book",
+        bookFormat: "https://schema.org/EBook",
+        offers: {
+          "@type": "Offer",
+          price: KINDLE.price,
+          priceCurrency: KINDLE.priceCurrency,
+          availability: "https://schema.org/InStock",
+          url: KINDLE_URL,
+        },
+      },
+    ],
     // No aggregateRating: the book has no ratings yet, and inventing or
     // emitting an empty one is a structured-data violation.
   }
@@ -106,11 +139,19 @@ export default function BookPage() {
                 <p className="book-hero-subtitle">{BOOK.subtitle}</p>
                 <p className="book-hero-authors">{BOOK.authors}</p>
                 <p className="book-hero-meta">
-                  {BOOK.format}, ${BOOK.price}. Available now.
+                  {BOOK.format}, ${BOOK.price}. {KINDLE.format}, ${KINDLE.price}.
+                  Available now.
                 </p>
                 <div className="book-buy">
                   <BookBuyLink placement="book-hero">
                     Buy the paperback
+                  </BookBuyLink>
+                  <BookBuyLink
+                    placement="book-hero-kindle"
+                    format="kindle"
+                    className="btn btn-outline"
+                  >
+                    Get it on Kindle
                   </BookBuyLink>
                 </div>
               </div>

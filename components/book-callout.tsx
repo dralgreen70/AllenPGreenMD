@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { BOOK, BOOK_COVER } from "@/lib/book"
+import { BOOK, BOOK_COVER, KINDLE } from "@/lib/book"
 import { BookBuyLink } from "@/components/book-buy-link"
 
 
@@ -41,7 +41,7 @@ export function BookCallout({ note, placement }: BookCalloutProps) {
         {/* The byline is carried by the cover art and the image alt text, so
             this line stays short enough not to wrap beside the button. */}
         <div className="post-book-callout-meta">
-          {BOOK.title} &middot; {BOOK.format}, ${BOOK.price}
+          {BOOK.format} ${BOOK.price} &middot; {KINDLE.format} ${KINDLE.price}
         </div>
       </div>
     </aside>

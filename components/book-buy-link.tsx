@@ -13,6 +13,8 @@ interface BookBuyLinkProps {
   placement: string
   children: React.ReactNode
   className?: string
+  /** Omit for the paperback. */
+  format?: "kindle"
 }
 
 /**
@@ -26,10 +28,11 @@ export function BookBuyLink({
   placement,
   children,
   className = "btn btn-accent",
+  format,
 }: BookBuyLinkProps) {
   return (
     <a
-      href={buyHref(placement)}
+      href={buyHref(placement, format)}
       target="_blank"
       rel="noopener noreferrer"
       className={className}
@@ -37,6 +40,7 @@ export function BookBuyLink({
         window.gtag?.("event", "book_buy_click", {
           placement,
           book: "old-blood-new-life",
+          format: format ?? "paperback",
         })
       }}
     >

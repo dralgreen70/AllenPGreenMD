@@ -1,5 +1,5 @@
 ---
-title: "Plasma Exchange for Athletes: What the Rules Actually Say"
+title: "Plasma Exchange for Athletes: Recovery, Aging, and the Rules"
 metaTitle: "Plasma Exchange for Athletes: Rules and Recovery"
 ogTitle: "Plasma Exchange for Athletes: Rules and Recovery | Dr. Green"
 date: "2026-11-28"

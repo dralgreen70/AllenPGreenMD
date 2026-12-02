@@ -23,6 +23,14 @@ export const BOOK = {
   asin: "B0HH86RWKJ",
 } as const
 
+/** Kindle edition. Title, byline, and publisher are shared with BOOK. */
+export const KINDLE = {
+  format: "Kindle",
+  asin: "B0H3CPS1MT",
+  price: "9.99",
+  priceCurrency: "USD",
+} as const
+
 /**
  * Cover art. Both files are 2:3, the true proportion of a 6x9 trim.
  *
@@ -51,6 +59,12 @@ export const BOOK_COVER_LARGE = {
  */
 export const RETAIL_URL = `https://www.amazon.com/dp/${BOOK.asin}`
 
+/**
+ * The Kindle listing. Referenced by the /book/buy redirect for ?format=kindle
+ * and by the Book JSON-LD. Never link to this directly from markup.
+ */
+export const KINDLE_URL = `https://www.amazon.com/dp/${KINDLE.asin}`
+
 export const REVIEW_URL = `https://www.amazon.com/review/create-review?asin=${BOOK.asin}`
 
 /**
@@ -58,6 +72,7 @@ export const REVIEW_URL = `https://www.amazon.com/review/create-review?asin=${BO
  * and the retailer's attribution report agree on which callout earned the click.
  * Must satisfy /^[a-z0-9-]{1,40}$/ or the redirect drops it.
  */
-export function buyHref(placement: string): string {
+export function buyHref(placement: string, format?: "kindle"): string {
+  if (format === "kindle") return `/book/buy?format=kindle&src=${placement}`
   return `/book/buy?src=${placement}`
 }

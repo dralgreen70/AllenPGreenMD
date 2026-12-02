@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { BOOK } from "@/lib/book"
+import { BOOK, KINDLE } from "@/lib/book"
 
 const TITLE = "Press Kit | Old Blood, New Life | Dr. Green"
 
@@ -45,8 +45,8 @@ const FACTS: { label: string; value: string }[] = [
   { label: "Subtitle", value: BOOK.subtitle },
   { label: "Authors", value: BOOK.authors },
   { label: "Publisher", value: BOOK.publisher },
-  { label: "Format", value: `${BOOK.format} only (no ebook or hardcover)` },
-  { label: "Price", value: `$${BOOK.price}` },
+  { label: "Format", value: `${BOOK.format} and ${KINDLE.format} (no hardcover)` },
+  { label: "Price", value: `$${BOOK.price} paperback, $${KINDLE.price} Kindle` },
   { label: "Length", value: `${BOOK.pages} pages` },
   { label: "ISBN", value: BOOK.isbn },
   { label: "Publication date", value: "August 28, 2026" },
