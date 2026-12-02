@@ -78,9 +78,8 @@ The mechanism that ties these together is inflammation. Hard training produces a
 A few things change when the patient trains seriously.
 
 - **Plan around the session, not through it.** Exchange with albumin temporarily lowers clotting factors and fibrinogen, which recover over a day or two. Skip contact sport and high-crash-risk training for about 48 hours afterward.
-- **Expect a short immune dip.** Antibodies are removed along with everything else. That is one reason some protocols finish with IVIG.
 - **Cost is the same as any other protocol.** There is no athlete pricing tier; what drives the price is the number of sessions. See [what plasma exchange costs](/blog/how-much-does-plasmapheresis-cost).
-- **Hydration is not the issue.** Plasma exchange is volume-neutral. You do not leave dehydrated, and you do not leave with extra plasma volume.
+- **Hydrate before and after.** The exchange itself is volume-neutral, since what comes out is replaced, but going in well hydrated makes vein access easier and the session smoother. Keep drinking fluids for the rest of the day, especially if you plan to train the next day.
 - **Bring your labs.** Athletes often run low ferritin, borderline platelets, or unusual electrolytes. We want to see them before the first session. For the general safety picture, see [what the published data show about plasma exchange safety](/blog/athens-plasma-exchange-safety).
 
 ## The Bottom Line
