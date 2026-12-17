@@ -18,7 +18,7 @@ export function HeroSection() {
           Associate Medical Director, Global Apheresis
         </p>
         <p className="hero-sub">
-          Specialist in Therapeutic Plasma Exchange & Full-Spectrum Apheresis
+          Therapeutic Plasma Exchange Specialist
           {" \u2013 "}Advancing precision care for longevity, {"Alzheimer's"},
           inflammation, and autoimmune disorders.
         </p>

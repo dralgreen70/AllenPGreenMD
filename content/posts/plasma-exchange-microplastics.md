@@ -1,11 +1,11 @@
 ---
 title: "Pulling Plastic From the Bloodstream: What a New Study Means for Plasma Exchange"
-metaTitle: "Can Plasma Exchange Remove Microplastics?"
-ogTitle: "Can Plasma Exchange Remove Microplastics? | Dr. Green"
+metaTitle: "Blood Donation vs. Plasma Exchange: Microplastics"
+ogTitle: "Blood Donation vs. Plasma Exchange: Microplastics | Dr. Green"
 date: "2026-06-02"
 author: "Allen P. Green, M.D."
 excerpt: "The first evidence that we can deliberately remove microplastics from the human body: what the study found, the contamination wrinkle, and the practice changes I'm making."
-description: "A new study shows therapeutic plasma exchange can lower circulating microplastics in the blood. A physician on the findings and what he changed in practice."
+description: "Does donating blood remove microplastics? Probably a little, though no study has measured it. One plasma exchange cut a high burden by about 60%."
 # TODO swap hero/OG image to loaded-circuit photo (1200x630) on 2026-06-03
 image: "/images/blog/me-receiving-plex.webp"
 imageAlt: "Dr. Allen Green receiving therapeutic plasma exchange at Global Apheresis"

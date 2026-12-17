@@ -5,7 +5,7 @@ import Image from "next/image"
 import { discoveryHref } from "@/lib/links"
 
 const SERIES_DESCRIPTION =
-  "A physician's series on PFAS forever chemicals. Five parts covering the chemistry, the evidence of harm, geographic exposure, weight loss mobilization, and fertility. By Dr. Allen P. Green, Board-Certified Clinical Pathologist."
+  "Five parts on PFAS forever chemicals: what they are, the evidence of harm, where exposure is highest, weight loss, and fertility. By Allen P. Green, MD."
 
 const SERIES_URL = "https://allenpgreenmd.com/pfas-series"
 const SERIES_OG_IMAGE = "https://allenpgreenmd.com/images/blog/Jersey_Pfas.jpg"

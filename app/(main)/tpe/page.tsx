@@ -4,14 +4,16 @@ import Script from "next/script"
 import { TrainingCallout } from "@/components/training-callout"
 import { discoveryHref } from "@/lib/links"
 
+const TPE_TITLE = "What Is Plasma Exchange (TPE)? | Allen P. Green, MD"
+const TPE_DESCRIPTION =
+  "Plasma exchange (TPE), also called PLEX or plasmapheresis, removes plasma and replaces it with albumin. How it works and what it is used for."
+
 export const metadata: Metadata = {
-  title: "What Is Therapeutic Plasma Exchange? | Allen P. Green, MD",
-  description:
-    "Therapeutic Plasma Exchange (TPE), also called PLEX or plasmapheresis, filters blood to remove harmful circulating factors. Learn how it works.",
+  title: TPE_TITLE,
+  description: TPE_DESCRIPTION,
   openGraph: {
-    title: "What Is Therapeutic Plasma Exchange? | Allen P. Green, MD",
-    description:
-      "Therapeutic Plasma Exchange (TPE), also called PLEX or plasmapheresis, filters blood to remove harmful circulating factors. Learn how it works.",
+    title: TPE_TITLE,
+    description: TPE_DESCRIPTION,
     url: "https://allenpgreenmd.com/tpe",
     siteName: "Allen P. Green, MD",
     images: [{ url: "https://allenpgreenmd.com/images/me-and-amicus.jpg", width: 1200, height: 630 }],
@@ -19,9 +21,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "What Is Therapeutic Plasma Exchange? | Allen P. Green, MD",
-    description:
-      "Therapeutic Plasma Exchange (TPE), also called PLEX or plasmapheresis, filters blood to remove harmful circulating factors. Learn how it works.",
+    title: TPE_TITLE,
+    description: TPE_DESCRIPTION,
     images: ["https://allenpgreenmd.com/images/me-and-amicus.jpg"],
   },
   alternates: {

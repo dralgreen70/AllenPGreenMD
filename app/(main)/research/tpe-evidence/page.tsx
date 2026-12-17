@@ -5,7 +5,7 @@ import { discoveryHref } from "@/lib/links"
 export const metadata: Metadata = {
   title: "The Science of TPE: 12 Key Studies | Allen P. Green, M.D.",
   description:
-    "The peer-reviewed research behind therapeutic plasma exchange for longevity, from the 2005 parabiosis breakthrough to 2025 clinical trials showing biological age reduction. 12 studies summarized.",
+    "Twelve peer-reviewed studies on therapeutic plasma exchange for longevity, from the 2005 parabiosis experiments through 2025 trials on biological age.",
   alternates: {
     canonical: "https://allenpgreenmd.com/research/tpe-evidence",
   },

@@ -226,7 +226,7 @@ export default function BookPage() {
                   Southwestern Medical Center. His peer-reviewed work spans
                   apheresis, coagulation disorders, and transfusion medicine, and
                   he is a member of the American Society for Apheresis and a U.S.
-                  Air Force veteran. He has supervised over 500 TPE procedures and
+                  Air Force and Army veteran. He has supervised over 500 TPE procedures and
                   writes about the procedure at{" "}
                   <Link href="/">allenpgreenmd.com</Link>.
                 </p>

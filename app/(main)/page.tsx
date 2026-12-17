@@ -1,12 +1,14 @@
 import type { Metadata } from "next"
 import Script from "next/script"
 
+const HOME_TITLE = "Allen P. Green, MD | Plasma Exchange Specialist"
+
 export const metadata: Metadata = {
-  title: "Allen P. Green, MD | Plasma Exchange Specialist",
+  title: HOME_TITLE,
   description:
     "Board-certified Clinical Pathologist specializing in therapeutic plasma exchange for longevity, Alzheimer's, autoimmune conditions, and detoxification.",
   openGraph: {
-    title: "Dr. Allen Green | Therapeutic Plasma Exchange",
+    title: HOME_TITLE,
     description:
       "Board-certified Clinical Pathologist specializing in therapeutic plasma exchange for longevity, Alzheimer's, autoimmune conditions, and detoxification.",
     url: "https://allenpgreenmd.com",
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dr. Allen Green | Therapeutic Plasma Exchange",
+    title: HOME_TITLE,
     description:
       "Board-Certified Clinical Pathologist at Global Apheresis. Therapeutic plasma exchange for longevity, Alzheimer's, autoimmune conditions, and detox.",
     images: ["https://allenpgreenmd.com/images/me-and-amicus.jpg"],
@@ -31,6 +33,7 @@ import { PlexSection } from "@/components/plex-section"
 import { BenefitsSection } from "@/components/benefits-section"
 import { ConditionsPreview } from "@/components/conditions-preview"
 import { AboutSection } from "@/components/about-section"
+import { BookFeature } from "@/components/book-feature"
 import { TrainingDifference } from "@/components/training-difference"
 import { ResearchPreview } from "@/components/research-preview"
 import { BlogSection } from "@/components/blog-section"
@@ -60,10 +63,16 @@ export default function Home() {
             description:
               "Board-Certified Clinical Pathologist specializing in therapeutic plasma exchange for longevity, Alzheimer's disease, autoimmune conditions, and environmental detoxification at Global Apheresis in Mill Valley, CA.",
             url: "https://allenpgreenmd.com",
-            image: "https://allenpgreenmd.com/images/me-and-amicus.jpg",
+            image: {
+              "@type": "ImageObject",
+              url: "https://allenpgreenmd.com/images/press/dr-green-headshot.jpg",
+              width: 641,
+              height: 801,
+            },
             sameAs: [
               "https://www.linkedin.com/in/allen-green-md/",
               "https://www.youtube.com/@allenpgreenmd",
+              "https://x.com/AllenPGreenMD",
             ],
             worksFor: {
               "@type": "MedicalClinic",
@@ -134,6 +143,7 @@ export default function Home() {
       <BenefitsSection />
       <ConditionsPreview />
       <AboutSection />
+      <BookFeature />
       <TrainingDifference />
       <ResearchPreview />
       <BlogSection />

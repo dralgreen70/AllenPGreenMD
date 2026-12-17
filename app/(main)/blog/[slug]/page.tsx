@@ -38,8 +38,9 @@ export async function generateMetadata({
   const ogTitle = post.frontmatter.ogTitle || `${post.frontmatter.title} | Dr. Allen Green MD`
   const metaDescription = post.frontmatter.description || post.frontmatter.excerpt
   const pageUrl = `https://allenpgreenmd.com/blog/${slug}`
-  const imageUrl = post.frontmatter.image
-    ? `https://allenpgreenmd.com${post.frontmatter.image}`
+  const sharePath = post.frontmatter.socialImage || post.frontmatter.image
+  const imageUrl = sharePath
+    ? `https://allenpgreenmd.com${sharePath}`
     : defaultImage
 
   return {
@@ -126,9 +127,12 @@ export default async function BlogPostPage({
     .map((s) => s.trim())
     .filter(Boolean)
     .map(toAbsolute)
-  const schemaImages = post.frontmatter.image
-    ? [toAbsolute(post.frontmatter.image), ...extraSchemaImages]
-    : extraSchemaImages
+  const schemaPrimary = post.frontmatter.socialImage || post.frontmatter.image
+  const schemaPrimaryUrl = schemaPrimary ? toAbsolute(schemaPrimary) : ""
+  const schemaImages = [
+    ...(schemaPrimaryUrl ? [schemaPrimaryUrl] : []),
+    ...extraSchemaImages.filter((url) => url !== schemaPrimaryUrl),
+  ]
   const keywordList = parseTags(post.frontmatter.keywords)
   const citation = post.frontmatter.citationName
     ? {

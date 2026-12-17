@@ -5,7 +5,7 @@ const tags = [
   "UT Southwestern",
   "Clinical Pathologist",
   "ASFA Member",
-  "Air Force Veteran",
+  "Air Force & Army Veteran",
 ]
 
 export function AboutSection() {

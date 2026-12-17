@@ -4,14 +4,16 @@ import Script from "next/script"
 import { TrainingCallout } from "@/components/training-callout"
 import { discoveryHref } from "@/lib/links"
 
+const LONGEVITY_TITLE = "Plasma Exchange and Biological Age | Allen P. Green, MD"
+const LONGEVITY_DESCRIPTION =
+  "A randomized trial measured up to 2.6 years lower biological age with plasma exchange plus IVIG. What the clocks showed, and what they did not."
+
 export const metadata: Metadata = {
-  title: "TPE for Longevity & Biological Age | Allen P. Green, MD",
-  description:
-    "Peer-reviewed research shows TPE can reduce biological age by up to 2.6 years. The science behind plasma dilution and how it's applied clinically.",
+  title: LONGEVITY_TITLE,
+  description: LONGEVITY_DESCRIPTION,
   openGraph: {
-    title: "TPE for Longevity & Biological Age | Allen P. Green, MD",
-    description:
-      "Peer-reviewed research shows TPE can reduce biological age by up to 2.6 years. The science behind plasma dilution and how it's applied clinically.",
+    title: LONGEVITY_TITLE,
+    description: LONGEVITY_DESCRIPTION,
     url: "https://allenpgreenmd.com/tpe-longevity",
     siteName: "Allen P. Green, MD",
     images: [{ url: "https://allenpgreenmd.com/images/me-and-amicus.jpg", width: 1200, height: 630 }],
@@ -19,9 +21,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TPE for Longevity & Biological Age | Allen P. Green, MD",
-    description:
-      "TPE has been shown to reduce biological age by 2.6 years and rejuvenate aging biomarkers. Learn the science behind plasma dilution for longevity.",
+    title: LONGEVITY_TITLE,
+    description: LONGEVITY_DESCRIPTION,
     images: ["https://allenpgreenmd.com/images/me-and-amicus.jpg"],
   },
   alternates: {
