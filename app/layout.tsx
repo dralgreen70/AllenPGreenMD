@@ -82,6 +82,7 @@ export default function RootLayout({
               sameAs: [
                 "https://www.linkedin.com/in/allen-green-md/",
                 "https://www.youtube.com/@allenpgreenmd",
+                "https://x.com/AllenPGreenMD",
               ],
               contactPoint: {
                 "@type": "ContactPoint",

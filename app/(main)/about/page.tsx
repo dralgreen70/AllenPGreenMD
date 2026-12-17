@@ -49,7 +49,7 @@ const timelineEvents = [
   {
     year: "2026\u2013Present",
     title: "Associate Medical Director, Global Apheresis",
-    desc: "Working alongside Dr. Dobri Kiprov in Mill Valley, CA. Leading comprehensive apheresis programs utilizing therapeutic plasma exchange, cellular collection, and emerging lipid apheresis.",
+    desc: "Working alongside Dr. Dobri Kiprov in Mill Valley, CA. Leading the therapeutic plasma exchange program, offering therapeutic plasma exchange and IVIG infusion therapy.",
   },
 ]
 
@@ -91,11 +91,17 @@ export default function AboutPage() {
     honorificPrefix: "Dr.",
     honorificSuffix: "M.D.",
     jobTitle: "Associate Medical Director",
-    image: "https://allenpgreenmd.com/images/me-and-amicus.jpg",
+    image: {
+      "@type": "ImageObject",
+      url: "https://allenpgreenmd.com/images/press/dr-green-headshot.jpg",
+      width: 641,
+      height: 801,
+    },
     url: "https://allenpgreenmd.com",
     sameAs: [
       "https://www.linkedin.com/in/allen-green-md/",
       "https://www.youtube.com/@allenpgreenmd",
+      "https://x.com/AllenPGreenMD",
     ],
     worksFor: {
       "@type": "MedicalClinic",

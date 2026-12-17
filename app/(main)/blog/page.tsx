@@ -5,12 +5,14 @@ import Script from "next/script"
 import type { Metadata } from "next"
 import { discoveryHref } from "@/lib/links"
 
+const BLOG_TITLE = "The Apheresis Report | Allen P. Green, MD"
+
 export const metadata: Metadata = {
-  title: "The Apheresis Report | Dr. Allen Green MD – Clinical Perspectives on TPE",
+  title: BLOG_TITLE,
   description:
     "Clinical perspectives on therapeutic plasma exchange, longevity medicine, and the science of healthy aging from Allen P. Green, MD.",
   openGraph: {
-    title: "The Apheresis Report | Dr. Allen Green MD – Clinical Perspectives on TPE",
+    title: BLOG_TITLE,
     description:
       "Clinical perspectives on therapeutic plasma exchange, longevity medicine, and the science of healthy aging from Allen P. Green, MD.",
     url: "https://allenpgreenmd.com/blog",
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Apheresis Report | Dr. Allen Green MD – Clinical Perspectives on TPE",
+    title: BLOG_TITLE,
     description:
       "Clinical perspectives on therapeutic plasma exchange, longevity medicine, and the science of healthy aging from Allen P. Green, MD.",
     images: ["https://allenpgreenmd.com/images/me-and-amicus.jpg"],

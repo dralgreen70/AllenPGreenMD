@@ -29,6 +29,8 @@ export interface PostFrontmatter {
   description?: string
   metaTitle?: string
   ogTitle?: string
+  /** Raster image for og:image and twitter:image when `image` is not suitable. */
+  socialImage?: string
   image: string
   imagePosition?: string
   imageAlt?: string
@@ -145,6 +147,7 @@ function parseFrontmatter(fileContent: string): {
       description: (frontmatter.description as string) || "",
       metaTitle: (frontmatter.metaTitle as string) || "",
       ogTitle: (frontmatter.ogTitle as string) || "",
+      socialImage: (frontmatter.socialImage as string) || "",
       image: (frontmatter.image as string) || "",
       imagePosition: (frontmatter.imagePosition as string) || "",
       imageAlt: (frontmatter.imageAlt as string) || "",

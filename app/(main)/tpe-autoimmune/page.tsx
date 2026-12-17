@@ -4,14 +4,16 @@ import Script from "next/script"
 import { TrainingCallout } from "@/components/training-callout"
 import { discoveryHref } from "@/lib/links"
 
+const AUTOIMMUNE_TITLE = "Plasma Exchange for Autoimmune Disease | Allen P. Green, MD"
+const AUTOIMMUNE_DESCRIPTION =
+  "ASFA lists plasma exchange as first-line therapy for myasthenia gravis, Guillain-Barré, and other autoimmune diseases. Indications and how to start."
+
 export const metadata: Metadata = {
-  title: "TPE for Autoimmune Conditions | Allen P. Green, MD",
-  description:
-    "TPE is a first-line treatment for many autoimmune conditions, removing pathogenic antibodies that drive disease. ASFA indications and how to start.",
+  title: AUTOIMMUNE_TITLE,
+  description: AUTOIMMUNE_DESCRIPTION,
   openGraph: {
-    title: "TPE for Autoimmune Conditions | Allen P. Green, MD",
-    description:
-      "TPE is a first-line treatment for many autoimmune conditions, removing pathogenic antibodies that drive disease. ASFA indications and how to start.",
+    title: AUTOIMMUNE_TITLE,
+    description: AUTOIMMUNE_DESCRIPTION,
     url: "https://allenpgreenmd.com/tpe-autoimmune",
     siteName: "Allen P. Green, MD",
     images: [{ url: "https://allenpgreenmd.com/images/me-and-amicus.jpg", width: 1200, height: 630 }],
@@ -19,9 +21,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TPE for Autoimmune Conditions | Allen P. Green, MD",
-    description:
-      "TPE removes pathogenic antibodies driving autoimmune disease. ASFA-recognized indications include myasthenia gravis, lupus, and ANCA vasculitis.",
+    title: AUTOIMMUNE_TITLE,
+    description: AUTOIMMUNE_DESCRIPTION,
     images: ["https://allenpgreenmd.com/images/me-and-amicus.jpg"],
   },
   alternates: {

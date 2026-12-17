@@ -20,6 +20,62 @@ export function SiteFooter() {
             <br />
             Mill Valley, CA 94941
           </address>
+          <ul className="footer-links" aria-label="Profiles">
+            <li>
+              <a
+                href="https://www.linkedin.com/in/allen-green-md/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+                <svg
+                  className="footer-ext-icon"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <path d="M3.5 1.5h7v7M10.5 1.5L1.5 10.5" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.youtube.com/@allenpgreenmd"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                YouTube
+                <svg
+                  className="footer-ext-icon"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <path d="M3.5 1.5h7v7M10.5 1.5L1.5 10.5" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://x.com/AllenPGreenMD"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                X
+                <svg
+                  className="footer-ext-icon"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <path d="M3.5 1.5h7v7M10.5 1.5L1.5 10.5" />
+                </svg>
+              </a>
+            </li>
+          </ul>
         </div>
 
         {/* Column 2 — Site Links */}

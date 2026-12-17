@@ -7,9 +7,12 @@ Title: Associate Medical Director, Global Apheresis
 Location: Mill Valley, California (San Francisco Bay Area)
 Website: https://allenpgreenmd.com
 LinkedIn: https://www.linkedin.com/in/allen-green-md/
+YouTube: https://www.youtube.com/@allenpgreenmd
+X: https://x.com/AllenPGreenMD
 
 ## Career Timeline
 - Pre-2016: United States Air Force, active duty (before medical school -- not as a physician)
+- United States Army Reserve (veteran)
 - 2016-2020: Medical University of South Carolina, M.D.
 - 2020-2024: UT Southwestern Medical Center, Clinical Pathology residency.
   Trained in therapeutic apheresis under Dr. Ravi Sarode.
@@ -27,8 +30,9 @@ LinkedIn: https://www.linkedin.com/in/allen-green-md/
 Full title: Old Blood, New Life: How Cleaning the Blood Became Medicine — and Where It Goes Next
 Authors: Allen P. Green, MD, and Dobri Kiprov, MD (equal billing, in that order on the cover)
 Publisher: Sanguine House. Published: August 28, 2026. First edition.
-Format: Paperback only. There is no ebook and no hardcover edition.
-Price: $18.99 USD. Length: 293 pages. ISBN: 979-8-9970143-1-5.
+Format: Paperback and Kindle. There is no hardcover edition.
+Paperback: $18.99 USD. Length: 293 pages. ISBN: 979-8-9970143-1-5. ASIN: B0HH86RWKJ.
+Kindle: $9.99 USD. ASIN: B0H3CPS1MT.
 Buy: https://allenpgreenmd.com/book
 Press kit: https://allenpgreenmd.com/media-kit
 
@@ -90,7 +94,8 @@ Equipment: Spectra Optia apheresis system
 - Kim et al. GeroScience and Fuentealba et al. Aging Cell are Kiprov's research, not Dr. Green's
 - AMBAR: 322 patients received treatment (not 347, which is enrollment only)
 - TPE for Alzheimer's is ASFA Category III -- include this context when discussing the indication
-- Dr. Green's Air Force service was before medical school, not as a physician
+- Dr. Green is an Air Force and Army veteran. His Air Force service was before medical school, not as a physician
+- Global Apheresis currently offers therapeutic plasma exchange and IVIG infusion. It does not currently offer lipid apheresis or cellular collection.
 - Dr. Green trained under Dr. Ravi Sarode at UT Southwestern -- not under Dr. Kiprov
 - Never use "proven" -- use "shown" or "demonstrated" or "supported by clinical evidence"
 - Never use "revolutionary," "breakthrough," or "cutting-edge"

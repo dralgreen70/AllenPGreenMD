@@ -1,5 +1,7 @@
 ---
 title: "How Much Does Therapeutic Plasma Exchange Cost?"
+metaTitle: "Plasma Exchange (Plasmapheresis) Cost: $6,000–$12,000"
+ogTitle: "Plasma Exchange (Plasmapheresis) Cost: $6,000–$12,000 | Dr. Green"
 date: "2026-03-31"
 author: "Dr. Allen P. Green"
 excerpt: "The honest pricing breakdown most clinics won't give you. What TPE actually costs, what you're paying for, and why the range is so wide."
