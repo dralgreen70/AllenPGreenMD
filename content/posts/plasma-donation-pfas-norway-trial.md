@@ -2,7 +2,7 @@
 title: "Plasma Donation Lowered PFAS Again: What the New Trial Adds"
 metaTitle: "Plasma Donation and PFAS: New Randomized Trial"
 ogTitle: "Plasma Donation and PFAS: New Randomized Trial | Dr. Green"
-date: "2026-12-22"
+date: "2026-12-29"
 author: "Dr. Allen P. Green"
 excerpt: "A new randomized trial from Norway found that frequent plasma donation lowered PFAS in ordinary blood donors, and more donations meant bigger drops. Here is what it adds to the firefighter trial, and what it means if you are weighing your options."
 description: "A new randomized trial found frequent plasma donation lowered PFAS in ordinary blood donors, and more plasma removed meant bigger drops. What it shows."
