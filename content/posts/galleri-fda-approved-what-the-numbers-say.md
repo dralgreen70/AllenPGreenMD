@@ -23,6 +23,8 @@ On December 15, the FDA approved Galleri, the first blood test cleared to screen
 
 Both camps are quoting real numbers. Neither is reading the test correctly.
 
+I am a [board-certified clinical pathologist](/about), which mostly means I have spent my career on the question of what a laboratory test can and cannot tell you. Galleri is an unusually interesting case, because the honest answer runs in two directions at once.
+
 **In short:** Galleri detects roughly a third of the cancers that show up in the following year, so a negative result tells you almost nothing and you should keep every screening test you were already due for. A positive result is a different matter entirely. Somewhere between six and eight out of ten positives turn out to be cancer, false alarms are rare, and the test names the likely organ about nine times out of ten. That asymmetry, a nearly worthless negative and a highly meaningful positive, is the whole test, and it is backwards from how most people assume screening works.
 
 ## What the FDA Actually Approved
@@ -82,7 +84,7 @@ The cancers it finds are also, by and large, the ones nobody is currently screen
 
 ## What the Test Has Not Shown
 
-No study has yet shown that using Galleri makes people live longer. That is the endpoint that matters, and it is not in hand.
+No study has yet shown that using Galleri makes people live longer. That is the endpoint that matters, and it is not in hand. This is the same distinction I keep running into in longevity medicine, where [a number moving is routinely mistaken for a patient doing better](/blog/biomarker-question).
 
 It is worth being precise about what the randomized trial found, because this is the part that gets summarized badly in both directions.
 
@@ -152,6 +154,8 @@ What makes Galleri interesting to me is not that it is a good test or a bad one.
 Full-body MRI screening, sold to the same patients in the same clinics, has the opposite profile. It finds something in roughly one person in three, almost none of it is cancer, and a fair share of what it does find is the indolent disease Galleri was built to ignore. I will take that apart in the next post, because the two tests together say something useful about what screening is actually for.
 
 ## The Bottom Line
+
+Screening has a long history of looking obviously beneficial for years before anyone counts carefully, which is roughly [the story of bloodletting](/blog/history-of-bloodletting). What finally settles these questions is outcome data, and for Galleri that data is still being collected.
 
 The approval is real and the test is better than its critics say. It is also far less than its marketing implies, in a specific and predictable way. If you take one thing from this: trust the positive, distrust the negative, and do not let either one change the screening you were already supposed to be doing.
 
