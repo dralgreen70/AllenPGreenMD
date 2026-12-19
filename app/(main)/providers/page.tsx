@@ -76,7 +76,7 @@ const faqs = [
   },
   {
     q: "Can I add plasmapheresis to my existing practice?",
-    a: "Often yes, but it depends less on the equipment than on whether your patient population supports it and whether you can staff it safely. The section above on patient volume is the honest test.",
+    a: "Often yes, but it depends less on the equipment than on whether your patient population supports it and whether you can staff it safely. The section above on patient population is the honest test.",
   },
   {
     q: "Can I partner with an existing TPE provider instead of building my own program?",
@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     q: "What does it cost to offer TPE in a clinic?",
-    a: "The equipment is the smallest part. Disposables per procedure, albumin, nursing time, physician supervision, and the months before volume arrives are what determine whether the program works financially. The cost section above breaks these out.",
+    a: "The equipment is not what sinks most programs. Disposables per procedure, albumin, nursing time, physician supervision, and the months before volume arrives are what determine whether the program works financially. The cost section above breaks these out.",
   },
   {
     q: "Where do clinics get apheresis supplies?",
