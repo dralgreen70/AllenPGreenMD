@@ -775,6 +775,12 @@ details[open] .tpe-faq-chevron { transform: rotate(180deg); }
 .post-content pre code { background: none; padding: 0; color: rgba(255,255,255,0.8); font-size: 0.85rem; }
 .post-content hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 .post-content img { width: 100%; height: auto; border-radius: var(--radius); margin: 1.5rem 0; }
+.post-content .post-table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.5rem 0 2rem; }
+.post-content .post-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 480px; }
+.post-content .post-table th { background: var(--navy); color: var(--text-light); padding: 0.75rem 1rem; text-align: left; font-weight: 600; font-size: 0.8rem; line-height: 1.4; vertical-align: bottom; }
+.post-content .post-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); color: var(--text-secondary); line-height: 1.55; vertical-align: top; }
+.post-content .post-table tbody tr:nth-child(even) { background: var(--bg-alt); }
+.post-content .post-table td:first-child { color: var(--text); font-weight: 500; }
 
 /* Post Figures */
 .post-content figure.post-figure { margin: 2.5rem 0; }

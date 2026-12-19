@@ -293,6 +293,39 @@ export function splitBookCallout(content: string): {
   }
 }
 
+const TABLE_SEPARATOR = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$/
+
+function splitTableRow(line: string): string[] {
+  return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim())
+}
+
+/**
+ * Render a GitHub-style pipe table block (header row, separator row, body
+ * rows) as HTML. Returns null when the block is not a table. Cells arrive
+ * with inline markdown (bold, links) already converted.
+ */
+function renderTable(block: string): string | null {
+  const lines = block.split("\n").map((l) => l.trim())
+  if (lines.length < 2) return null
+  if (!lines.every((l) => l.startsWith("|"))) return null
+  if (!TABLE_SEPARATOR.test(lines[1])) return null
+
+  const align = splitTableRow(lines[1]).map((c) =>
+    c.startsWith(":") && c.endsWith(":") ? "center" : c.endsWith(":") ? "right" : null
+  )
+  const cell = (tag: "th" | "td", text: string, i: number) => {
+    const a = align[i]
+    return `<${tag}${a ? ` style="text-align:${a}"` : ""}>${text}</${tag}>`
+  }
+  const head = splitTableRow(lines[0]).map((c, i) => cell("th", c, i)).join("")
+  const body = lines
+    .slice(2)
+    .map((l) => `<tr>${splitTableRow(l).map((c, i) => cell("td", c, i)).join("")}</tr>`)
+    .join("")
+
+  return `<div class="post-table-wrapper"><table class="post-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`
+}
+
 // Simple markdown to HTML converter
 export function markdownToHtml(markdown: string): string {
   let html = markdown
@@ -364,6 +397,8 @@ export function markdownToHtml(markdown: string): string {
     .map((block) => {
       const trimmed = block.trim()
       if (!trimmed) return ""
+      const table = renderTable(trimmed)
+      if (table) return table
       if (
         trimmed.startsWith("<h") ||
         trimmed.startsWith("<ul") ||
