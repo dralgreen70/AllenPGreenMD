@@ -1,15 +1,16 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Script from "next/script"
+import { affiliateHref } from "@/lib/links"
 
 export const metadata: Metadata = {
-  title: "TPE for Your Practice: A Provider Guide | Allen P. Green, MD",
+  title: "TPE Training and Certification for Clinics | Dr. Green",
   description:
-    "What it takes to offer therapeutic plasma exchange in an outpatient practice: equipment, staffing, protocols, and the two routes to get there.",
+    "Adding plasma exchange to your practice: equipment, staffing, training and certification, and whether to build your own program or partner with one.",
   openGraph: {
-    title: "TPE for Your Practice | Allen P. Green, MD",
+    title: "TPE Training and Certification for Clinics | Dr. Green",
     description:
-      "What it takes to offer therapeutic plasma exchange in an outpatient practice: equipment, staffing, protocols, and the two routes to get there.",
+      "Adding plasma exchange to your practice: equipment, staffing, training and certification, and whether to build your own program or partner with one.",
     url: "https://allenpgreenmd.com/providers",
     siteName: "Allen P. Green, MD",
     images: [{ url: "https://allenpgreenmd.com/images/me-and-amicus.jpg", width: 1200, height: 630 }],
@@ -17,9 +18,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TPE for Your Practice | Allen P. Green, MD",
+    title: "TPE Training and Certification for Clinics | Dr. Green",
     description:
-      "Equipment, staffing, protocols, and cost structure for offering therapeutic plasma exchange in an outpatient practice.",
+      "Adding plasma exchange to your practice: equipment, staffing, training and certification, and whether to build your own program or partner with one.",
     images: ["https://allenpgreenmd.com/images/me-and-amicus.jpg"],
   },
   alternates: {
@@ -61,6 +62,36 @@ const requirements = [
   },
 ]
 
+/* ── FAQ: plain-language questions physicians search for.
+   Rendered on the page and reused verbatim in the FAQPage JSON-LD,
+   so the two cannot drift apart. Keep answers free of links. ── */
+const faqs = [
+  {
+    q: "Is there a TPE certification?",
+    a: "There is no board certification or accredited credential in therapeutic plasma exchange. What exists are training programs that issue a certificate of completion, which is what clinics use to document that their staff were trained on the equipment and protocols they will be running. What matters more to a medical board or a malpractice carrier is documented, supervised training on the specific device and protocol your practice uses.",
+  },
+  {
+    q: "What training do apheresis nurses need?",
+    a: "There is no required national credential for apheresis nursing. Competent programs train nurses on the specific machine, vascular access, citrate reactions, and the response plan for hypotension and hypocalcemia, then document supervised procedures before the nurse runs sessions independently. Most of the clinical risk in outpatient TPE is nursing risk, so this is not the place to shorten the timeline.",
+  },
+  {
+    q: "Can I add plasmapheresis to my existing practice?",
+    a: "Often yes, but it depends less on the equipment than on whether your patient population supports it and whether you can staff it safely. The section above on patient volume is the honest test.",
+  },
+  {
+    q: "Can I partner with an existing TPE provider instead of building my own program?",
+    a: "Yes, and for most practices it is the faster and less capital-intensive route. Partnering means the clinical protocols, training, and supply chain come from a program already running the procedure, while you keep the patient relationship.",
+  },
+  {
+    q: "What does it cost to offer TPE in a clinic?",
+    a: "The equipment is the smallest part. Disposables per procedure, albumin, nursing time, physician supervision, and the months before volume arrives are what determine whether the program works financially. The cost section above breaks these out.",
+  },
+  {
+    q: "Where do clinics get apheresis supplies?",
+    a: "Disposable kits are device-specific and come through the device manufacturer or its distributors, which is why the machine decision determines your per-procedure cost for years. Established programs can usually bring a new clinic in under existing supply arrangements.",
+  },
+]
+
 export default function ProvidersPage() {
   const pageSchema = {
     "@context": "https://schema.org",
@@ -82,11 +113,25 @@ export default function ProvidersPage() {
     },
   }
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  }
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Script
         id="schema-breadcrumb-providers"
@@ -156,6 +201,9 @@ export default function ProvidersPage() {
               The Costs Clinics Plan For, and the Ones They{" "}
               <span className="serif-italic accent-text">Miss</span>
             </h2>
+            <p className="body-lg reveal" style={{ marginBottom: "1.5rem" }}>
+              What it costs to add plasmapheresis to a practice, including the line items most clinics forget.
+            </p>
 
             <div className="alz-evidence-intro reveal">
               <p className="body-lg">
@@ -166,7 +214,16 @@ export default function ProvidersPage() {
                 the machine, every nursing hour, physician supervision, protocol
                 development, training, and patient acquisition. A clinic that
                 reads $1,500 as its cost per procedure has not costed the
-                procedure. It has costed the supply closet.
+                procedure. It has costed the supply closet. The line items below
+                are the summary. The cost drivers, staffing requirements, and a
+                phased implementation timeline are in{" "}
+                <Link
+                  href="/blog/tpe-for-healthcare-providers"
+                  style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                >
+                  the full implementation guide
+                </Link>
+                .
               </p>
             </div>
 
@@ -283,6 +340,9 @@ export default function ProvidersPage() {
               There Is No TPE{" "}
               <span className="serif-italic accent-text">Certification</span>
             </h2>
+            <p className="body-lg reveal" style={{ marginBottom: "1.5rem" }}>
+              What TPE training and certification actually mean, and what apheresis nurses need.
+            </p>
 
             <div className="alz-evidence-intro reveal">
               <p className="body-lg">
@@ -343,6 +403,9 @@ export default function ProvidersPage() {
               Build It, or{" "}
               <span className="serif-italic accent-text">Join One</span>
             </h2>
+            <p className="body-lg reveal" style={{ marginBottom: "1.5rem" }}>
+              Building your own program compared with partnering with an existing TPE provider.
+            </p>
 
             <div className="tpe-science-grid">
               <div className="tpe-science-content">
@@ -454,7 +517,46 @@ export default function ProvidersPage() {
           </div>
         </section>
 
-        {/* ===== SECTION 7: CTA ===== */}
+        {/* ===== SECTION 7: FAQ ===== */}
+        <section className="site-section" id="faq">
+          <div className="site-container">
+            <div className="section-label-line reveal">
+              <span className="label-text">Common Questions</span>
+            </div>
+            <h2 className="h-lg reveal" style={{ marginBottom: "1.25rem" }}>
+              What Physicians Ask Before They{" "}
+              <span className="serif-italic accent-text">Start</span>
+            </h2>
+
+            <div className="tpe-science-grid">
+              <div className="tpe-science-content">
+                <div className="tpe-science-text reveal">
+                  {faqs.map((f) => (
+                    <div key={f.q}>
+                      <h3 className="lon-narrative-heading">{f.q}</h3>
+                      <p className="body-lg">{f.a}</p>
+                    </div>
+                  ))}
+                  <p className="body-lg">
+                    Practices that would rather join an existing program than
+                    build one can look at the{" "}
+                    <a
+                      href={affiliateHref("providers-faq")}
+                      target="_blank"
+                      rel="noopener"
+                      style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                    >
+                      Global Apheresis affiliate program
+                    </a>
+                    .
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===== SECTION 8: CTA ===== */}
         <section className="cta-section" id="contact">
           <div className="cta-content">
             <div
@@ -485,9 +587,9 @@ export default function ProvidersPage() {
             </p>
             <div className="cta-actions reveal">
               <a
-                href="https://www.globalapheresis.com/affiliates"
+                href={affiliateHref("providers-cta")}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="btn btn-accent"
               >
                 Schedule a Physician Call <span className="arrow">&rarr;</span>

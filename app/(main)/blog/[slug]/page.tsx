@@ -6,7 +6,7 @@ import Link from "next/link"
 import Script from "next/script"
 import { NewsletterInline } from "@/components/newsletter-inline"
 import { BookCallout } from "@/components/book-callout"
-import { discoveryHref } from "@/lib/links"
+import { affiliateHref, discoveryHref } from "@/lib/links"
 
 /**
  * Scheduled publishing. generateStaticParams below only returns published
@@ -438,9 +438,9 @@ export default async function BlogPostPage({
                 Global Apheresis about the affiliate partnership.
               </p>
               <a
-                href="https://www.globalapheresis.com/affiliates"
+                href={affiliateHref("post-provider-cta")}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="btn btn-primary"
               >
                 Schedule a Physician Call

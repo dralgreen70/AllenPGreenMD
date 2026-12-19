@@ -12,7 +12,7 @@ pillar: "none"
 ctaVariant: "provider"
 ---
 
-Therapeutic plasma exchange has moved steadily from hospital-based acute care into outpatient medicine over the past decade. For the short version of the requirements, costs, and the two routes into the procedure, start with the [provider guide](/providers). This is the long version. For regenerative medicine clinics, longevity practices, and functional medicine providers, it represents one of the most substantive procedural expansions available, and one of the most operationally demanding. This guide covers what the decision actually involves.
+Therapeutic plasma exchange has moved steadily from hospital-based acute care into outpatient medicine over the past decade. The [provider guide](/providers) covers the requirements, costs, training and certification questions, and the two routes into the procedure. This post is the detailed implementation companion to it. For regenerative medicine clinics, longevity practices, and functional medicine providers, it represents one of the most substantive procedural expansions available, and one of the most operationally demanding. This guide covers what the decision actually involves.
 
 ## Clinical Landscape
 
@@ -90,13 +90,13 @@ The successful clinics I've observed typically have either extensive experience 
 
 Most practices benefit significantly from experienced consultation during the planning and early implementation phases. Whether it's navigating equipment selection, developing protocols, training staff, or troubleshooting operational challenges, having access to someone who's already solved these problems can save both time and money.
 
-I should disclose my interest before recommending anything: I am Associate Medical Director at Global Apheresis, so I have a commercial stake in what follows. Read it with that in mind, and note that the [provider guide](/providers) also sets out the reasons a practice should not do this.
+I should disclose my interest before recommending anything: I am Associate Medical Director at Global Apheresis, so I have a commercial stake in what follows. Read it with that in mind.
 
 For providers seriously considering TPE implementation, Global Apheresis offers a formal affiliate partnership program. This includes clinical guidance, protocol development support, staff training resources, and access to the operational experience of one of the most established therapeutic apheresis programs in the country. Practices in this network benefit from a structured framework rather than building from scratch.
 
-If you're evaluating whether TPE is viable for your practice, the affiliate program is the right starting point.
+If you're evaluating whether TPE is viable for your practice, start with the [provider guide](/providers). It sets out what clinics budget for and what they miss, what TPE training and certification actually mean, how building your own program compares with partnering with an existing one, and the reasons a practice should not do this at all.
 
-[Learn about the Global Apheresis affiliate program →](https://www.globalapheresis.com/affiliates)
+If you have already decided you would rather join an established program than build one, the [Global Apheresis affiliate program](https://www.globalapheresis.com/affiliates?utm_source=allenpgreenmd&amp;utm_medium=referral&amp;utm_campaign=affiliate-program&amp;utm_content=post-tpe-for-healthcare-providers) is the next step.
 
 ## References
 

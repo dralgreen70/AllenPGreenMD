@@ -26,3 +26,28 @@ export function discoveryHref(placement: string): string {
   })
   return `${DISCOVERY_CALL_URL}?${params.toString()}`
 }
+
+/**
+ * Outbound links to the Global Apheresis affiliate program (for practices).
+ *
+ * Same conventions as discoveryHref(): every affiliate link goes through
+ * affiliateHref() so the click arrives tagged with UTMs, utm_content carries
+ * the placement, and the link must not use rel="noreferrer" (keep
+ * rel="noopener" with target="_blank").
+ *
+ * AFFILIATE_URL is the single place to change if the destination moves.
+ *
+ * placement must satisfy /^[a-z0-9-]{1,60}$/ (same spirit as buyHref).
+ */
+export const AFFILIATE_URL = "https://www.globalapheresis.com/affiliates"
+
+export function affiliateHref(placement: string): string {
+  const content = /^[a-z0-9-]{1,60}$/.test(placement) ? placement : "unknown"
+  const params = new URLSearchParams({
+    utm_source: "allenpgreenmd",
+    utm_medium: "referral",
+    utm_campaign: "affiliate-program",
+    utm_content: content,
+  })
+  return `${AFFILIATE_URL}?${params.toString()}`
+}
