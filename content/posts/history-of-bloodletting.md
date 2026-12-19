@@ -86,6 +86,8 @@ The larger idea survived too, in a form the humoralists could not have built. Bl
 
 That is what an apheresis machine does. In [therapeutic plasma exchange](/tpe), the machine separates plasma from cells, returns the cells, and removes the plasma along with what is dissolved in it, replacing the volume with albumin. In diseases driven by a circulating antibody, such as myasthenia gravis or TTP, it is first-line therapy. I wrote about how the field handles that evidence in [why plasma exchange isn't standard of care for most conditions](/blog/why-isnt-tpe-standard-of-care), and about where modern blood-based aging research came from in [The Blood Revolution](/blog/blood-revolution).
 
+If you are wondering whether plasma exchange is relevant to a condition you or a family member is dealing with, Global Apheresis offers a [free Discovery Call](https://www.globalapheresis.com/free-consultation?utm_source=allenpgreenmd&amp;utm_medium=referral&amp;utm_campaign=discovery-call&amp;utm_content=post-history-of-bloodletting) to talk it through.
+
 The lesson from Louis applies to my field as much as it did to his. A treatment that makes sense and makes people feel better still has to be counted.
 
 ---
