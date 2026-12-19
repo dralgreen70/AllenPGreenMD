@@ -84,7 +84,7 @@ const seriesCards: SeriesCard[] = [
     href: "/blog/hidden-risk-weight-loss-forever-chemicals",
     thumbnail: "/images/blog/weight_loss_pfas.jpg",
     summary:
-      "The unintended mobilization problem. Fat loss releases stored persistent organic pollutants into circulation, and the Australian firefighter RCT suggests plasma-based removal is the most efficient countermeasure studied to date.",
+      "The unintended mobilization problem. Fat loss releases stored persistent organic pollutants into circulation, and two randomized trials suggest plasma-based removal is the most efficient countermeasure studied to date.",
   },
   {
     num: 5,

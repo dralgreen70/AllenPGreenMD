@@ -61,7 +61,7 @@ However, the critical limitation is that phlebotomy removes entire blood, includ
 
 ### Inefficient and Dangerous Timeline
 
-The Australian firefighter study demonstrated this limitation clearly. In the randomized trial, plasma donation reduced PFOS levels by 2.9 ng/mL over 12 months, which lead author Gasiorowski characterized as approximately a 30% decrease, roughly 2.6 times more effective than whole blood donation's 1.1 ng/mL reduction. Whole blood donation showed no significant effect on PFHxS at all. But the safety constraints make the problem worse: with mandatory delays between sessions to prevent anemia, achieving meaningful PFAS reduction through bloodletting could take years rather than months.
+The Australian firefighter study demonstrated this limitation clearly. In the randomized trial, plasma donation reduced PFOS levels by 2.9 ng/mL over 12 months, which lead author Gasiorowski characterized as approximately a 30% decrease, roughly 2.6 times more effective than whole blood donation's 1.1 ng/mL reduction. Whole blood donation showed no significant effect on PFHxS at all. A 2026 Norwegian trial made the same comparison in ordinary blood donors rather than firefighters and reached the same conclusion: whole blood donation every three months barely moved PFAS levels, while repeated plasma donation lowered them within four months. But the safety constraints make the problem worse: with mandatory delays between sessions to prevent anemia, achieving meaningful PFAS reduction through bloodletting could take years rather than months.
 
 ### Hidden Costs
 
