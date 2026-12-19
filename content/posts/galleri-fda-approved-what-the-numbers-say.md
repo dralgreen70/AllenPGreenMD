@@ -25,7 +25,7 @@ Both camps are quoting real numbers. Neither is reading the test correctly.
 
 I am a [board-certified clinical pathologist](/about), which mostly means I have spent my career on the question of what a laboratory test can and cannot tell you. Galleri is an unusually interesting case, because the honest answer runs in two directions at once.
 
-**In short:** Galleri detects roughly a third of the cancers that show up in the following year, so a negative result tells you almost nothing and you should keep every screening test you were already due for. A positive result is a different matter entirely. Somewhere between six and eight out of ten positives turn out to be cancer, false alarms are rare, and the test names the likely organ about nine times out of ten. That asymmetry, a nearly worthless negative and a highly meaningful positive, is the whole test, and it is backwards from how most people assume screening works.
+**In short:** The reason we do not screen everyone for everything is not that tests miss things. It is that they raise false alarms, and each one costs somebody a scan, then often a biopsy, occasionally an operation, for a problem they never had. Galleri is unusual on exactly that axis. Its false positive rate is 0.15%, most positives turn out to be cancer, and it names the likely organ about nine times out of ten. It also misses roughly two thirds of cancers, so a negative result tells you very little and you should keep every screening test you were already due for. A nearly worthless negative alongside a highly meaningful positive is backwards from how most people assume screening works, and it is the whole test.
 
 ## What the FDA Actually Approved
 
@@ -70,7 +70,11 @@ I would go further. If a negative Galleri result makes someone feel comfortable 
 
 ## Why a Positive Result Means Something
 
-Here is where the test earns its approval.
+Here is where the test earns its approval, and it is the part most of the coverage has skipped.
+
+Ask why we do not already screen everyone for everything. The answer is not that tests miss things. It is that they find things. Apply any test to a large population of well people and it will produce far more false alarms than true findings, because the disease is rare and the errors are not. Each false alarm buys somebody an imaging study, then often a biopsy, occasionally an operation, for a problem they never had. That cascade, not the miss rate, is the reason screening programs stay narrow and why professional bodies are so reluctant to widen them.
+
+That is the bar a new screening test has to clear, and it is where Galleri is unusual.
 
 The false positive rate is 0.15%. Out of a thousand people without cancer, roughly one or two get a cancer signal they should not have. That is remarkably clean for a screening test, and it matters enormously, because every false positive sets off a cascade of imaging, biopsies and anxiety in somebody who was well.
 
@@ -80,25 +84,9 @@ And the test does not just say cancer somewhere. It predicts where. The cancer s
 
 It also finds a fair share of them early enough to matter. Of the cancers Galleri detected in PATHFINDER 2, 49% were stage I or II and 69% were stage I through III. Of that last group, 82% went on to treatment given with curative intent. That is the outcome the test is ultimately selling, and it is a reasonable thing to point at.
 
-The cancers it finds are also, by and large, the ones nobody is currently screening for. In the United States only about 14% of cancers are caught by guideline-recommended screening. In PATHFINDER 2, 60% of the cancers diagnosed were screen-detected once Galleri was added. Pancreatic, ovarian, esophageal and others have no screening test at all, and the reason survival is so poor for those cancers is that we find them late.
+The cancers it finds are also, by and large, the ones nobody is currently screening for. This is the other half of the case for the test, and it follows from the same arithmetic: a test only earns its place by finding disease that would otherwise go unfound. In the United States only about 14% of cancers are caught by guideline-recommended screening. In PATHFINDER 2, 60% of the cancers diagnosed were screen-detected once Galleri was added. Pancreatic, ovarian, esophageal and others have no screening test at all, and the reason survival is so poor for those cancers is that we find them late.
 
-## What the Test Has Not Shown
-
-No study has yet shown that using Galleri makes people live longer. That is the endpoint that matters, and it is not in hand. This is the same distinction I keep running into in longevity medicine, where [a number moving is routinely mistaken for a patient doing better](/blog/biomarker-question).
-
-It is worth being precise about what the randomized trial found, because this is the part that gets summarized badly in both directions.
-
-NHS-Galleri enrolled more than 142,000 people in England and tested them annually for three years. Its primary endpoint was a reduction in combined stage III and IV diagnoses across 12 prespecified cancers. It did not find one: 706 such diagnoses in the screened arm against 688 in the control arm, an incidence rate ratio of 1.03 (95% CI 0.92 to 1.14, P = 0.63). The trial missed its primary endpoint, and the result was published in the *New England Journal of Medicine* in September.
-
-The secondary endpoint looked better. Stage IV diagnoses alone, in the same 12 cancers, came out at an incidence rate ratio of 0.86 (95% CI 0.744 to 0.998), about 14% lower, with a confidence interval that just touches 1.0. By the third screening round the ratio was 0.74, a 26% reduction.
-
-GRAIL's own press release on those results carried both halves in its headline: no reduction in the combined primary endpoint, and a 22% and 26% reduction in stage IV diagnoses in the second and third rounds. I give them credit for that. But when you see "more than 20% reduction in stage IV cancers" quoted without context, understand that it is a secondary endpoint, in a prespecified subset of cancers, in one screening round, from a trial that missed what it set out to show.
-
-There is a reasonable reading in which that pattern makes sense. A screening test should take a round or two to work through prevalent disease before its effect on incident disease shows up. That is a real argument and the FDA's advisory panel evidently found it persuasive, voting 7 to 2 with one abstention in favor. The FDA has also required a 35,000-participant post-approval study as a condition of approval, which tells you the agency thinks the question is still open too.
-
-Stage shift is encouraging and it is not the same thing as lives saved.
-
-## The Best Argument for the Test, and What Is Underneath It
+## How Much Data Is Under the Headline Number
 
 GRAIL's leadership has pushed back on the "misses two thirds of cancers" headline, and the pushback deserves a hearing, because it is the strongest case for the test.
 
@@ -123,6 +111,22 @@ There is one more wrinkle in those footnotes worth knowing, because it cuts the 
 So where does that leave the argument? Roughly here. Galleri is genuinely tuned toward lethal disease and away from indolent disease, which is the right design. Whether it catches that lethal disease early, which is the entire premise of the product, currently rests on a few dozen stage I cancers, most of the signal coming from two tumor types. That is a promising early result and it is not yet a demonstrated capability.
 
 One practical note: when a clinic quotes you a headline sensitivity like 69.8%, from the 12-cancer subset in PATHFINDER 2, or 76.3%, from the earlier case-control study, ask which study and which subset and how many cancers it rests on. All of those numbers are real. None of them is the sensitivity of the test you are being offered.
+
+## What the Test Has Not Shown
+
+No study has yet shown that using Galleri makes people live longer. That is the endpoint that matters, and it is not in hand. This is the same distinction I keep running into in longevity medicine, where [a number moving is routinely mistaken for a patient doing better](/blog/biomarker-question).
+
+It is worth being precise about what the randomized trial found, because this is the part that gets summarized badly in both directions.
+
+NHS-Galleri enrolled more than 142,000 people in England and tested them annually for three years. Its primary endpoint was a reduction in combined stage III and IV diagnoses across 12 prespecified cancers. It did not find one: 706 such diagnoses in the screened arm against 688 in the control arm, an incidence rate ratio of 1.03 (95% CI 0.92 to 1.14, P = 0.63). The trial missed its primary endpoint, and the result was published in the *New England Journal of Medicine* in September.
+
+The secondary endpoint looked better. Stage IV diagnoses alone, in the same 12 cancers, came out at an incidence rate ratio of 0.86 (95% CI 0.744 to 0.998), about 14% lower, with a confidence interval that just touches 1.0. By the third screening round the ratio was 0.74, a 26% reduction.
+
+GRAIL's own press release on those results carried both halves in its headline: no reduction in the combined primary endpoint, and a 22% and 26% reduction in stage IV diagnoses in the second and third rounds. I give them credit for that. But when you see "more than 20% reduction in stage IV cancers" quoted without context, understand that it is a secondary endpoint, in a prespecified subset of cancers, in one screening round, from a trial that missed what it set out to show.
+
+There is a reasonable reading in which that pattern makes sense. A screening test should take a round or two to work through prevalent disease before its effect on incident disease shows up. That is a real argument and the FDA's advisory panel evidently found it persuasive, voting 7 to 2 with one abstention in favor. The FDA has also required a 35,000-participant post-approval study as a condition of approval, which tells you the agency thinks the question is still open too.
+
+Stage shift is encouraging and it is not the same thing as lives saved.
 
 ## What Galleri Is Not Good At
 
