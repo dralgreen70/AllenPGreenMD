@@ -104,7 +104,9 @@ GRAIL's leadership has pushed back on the "misses two thirds of cancers" headlin
 
 The argument runs like this. The overall sensitivity figure is dragged down by cancers the classifier deliberately de-weights. Strip those out and look only at the 12 cancers that cause about two thirds of US cancer deaths, and the FDA's own labeling says Galleri detects approximately 5 out of 10 stage I cancers and approximately 8 out of 10 stage II cancers, against roughly 2 in 10 and 3 in 10 across all cancer types.
 
-The first half of that argument is right, and I would put it more strongly than GRAIL does in public. The cancers Galleri misses are, to a striking degree, the cancers medicine already finds too many of. In PATHFINDER 2 it detected 7 of 70 prostate cancers, 4 of 33 breast cancers, and none of the 4 thyroid cancers. Prostate cancer in older men is the textbook case of overdiagnosis: a great many of those tumors would never have shortened anyone's life, and treating them costs continence and sexual function. Indolent thyroid cancer is the same story. A test that fails to light up for those is not malfunctioning. It is declining to start a problem.
+The first half of that argument is right, and I would put it more strongly than GRAIL does in public. The cancers Galleri misses are, to a striking degree, the ones national guidelines already advise against going looking for. In PATHFINDER 2 it detected 7 of 70 prostate cancers, 4 of 33 breast cancers, and none of the 4 thyroid cancers.
+
+The US Preventive Services Task Force recommends against screening adults for thyroid cancer outright, and against PSA-based screening in men aged 70 and older, with overdiagnosis and overtreatment listed among the harms that drove those decisions. The reasoning is that a substantial share of those tumors would never have shortened anyone's life, while the treatment carries real cost. A test that does not light up for them is not malfunctioning. It is declining to start a problem that the guidelines already tell us not to start.
 
 The second half is where I would be careful, and this is the part I have not seen anyone write about.
 
@@ -112,7 +114,7 @@ I went into the FDA's summary document and added up the stage I figures for thos
 
 It gets more specific than that. Of those 24 detections, 18 come from two cancer types: head and neck, where Galleri found 11 of 13, and liver and bile duct, where it found 7 of 8. Those two carry three quarters of the stage I performance in the group. Take them out and the remaining ten of the twelve deadliest cancers come to 6 detected out of 26 at stage I, which is around 23%, not 51%.
 
-And the individual numbers underneath are what you would expect at that sample size. Pancreatic cancer at stage I: 0 of 3. Lung at stage I: 1 of 7. Ovary: 0 of 1. Stomach: 0 of 1. Esophagus had no stage I cases at all.
+And for several of the twelve there is almost nothing to work with. The entire trial produced 3 stage I pancreatic cancers, 1 ovarian, 1 stomach, and no esophageal cases at all. Galleri did not detect those particular ones, but that is not a performance figure for those cancers. It is the absence of data about them.
 
 This is not me catching the FDA out. The agency says it directly in the footnotes to those tables: PATHFINDER 2 was not powered to assess the performance of Galleri across cancer stages, and was not powered to assess performance for individual cancer types. The 5-in-10 figure is an honest summary of the data that exists. There simply is not much of it yet.
 
@@ -168,5 +170,7 @@ In the next post I will do the same exercise on full-body MRI screening, which i
 3. GRAIL, Inc. PATHFINDER 2 primary analysis, presented at the 2026 ASCO Annual Meeting. May 2026.
 4. Nabavizadeh N, et al. PATHFINDER 2: multi-cancer early detection in adults aged 50 and older. *Nature Medicine*. 2026.
 5. U.S. Food and Drug Administration. Summary of Safety and Effectiveness Data, P260005. 2026.
-6. NHS-Galleri Trial Investigators. Multi-cancer early detection testing in population screening: results of the NHS-Galleri randomised controlled trial. *New England Journal of Medicine*. September 2026.
-7. Klein EA, Richards D, Cohn A, et al. Clinical validation of a targeted methylation-based multi-cancer early detection test using an independent validation set. *Annals of Oncology*. 2021;32(9):1167-1177.
+6. US Preventive Services Task Force. Screening for prostate cancer: US Preventive Services Task Force recommendation statement. *JAMA*. 2018;319(18):1901-1913.
+7. US Preventive Services Task Force. Screening for thyroid cancer: US Preventive Services Task Force recommendation statement. *JAMA*. 2017;317(18):1882-1887.
+8. NHS-Galleri Trial Investigators. Multi-cancer early detection testing in population screening: results of the NHS-Galleri randomised controlled trial. *New England Journal of Medicine*. September 2026.
+9. Klein EA, Richards D, Cohn A, et al. Clinical validation of a targeted methylation-based multi-cancer early detection test using an independent validation set. *Annals of Oncology*. 2021;32(9):1167-1177.
