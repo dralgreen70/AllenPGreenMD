@@ -1,16 +1,34 @@
 import type { Metadata } from "next"
+import Image from "next/image"
+import Link from "next/link"
 import Script from "next/script"
+import { getAllPosts } from "@/lib/blog"
+import { BOOK, BOOK_COVER } from "@/lib/book"
+import { discoveryHref } from "@/lib/links"
+import { BookBuyLink } from "@/components/book-buy-link"
+import { EvidenceTeaser } from "@/components/evidence/evidence-teaser"
+import { V2Header } from "@/components/v2/site-header"
+import { V2Footer } from "@/components/v2/site-footer"
+import { V2NewsletterForm } from "@/components/v2/newsletter-form"
 
-const HOME_TITLE = "Allen P. Green, MD | Plasma Exchange Specialist"
+/*
+ * Redesigned homepage (evidence-scorecard branch).
+ *
+ * To go back to the current homepage, restore this one file:
+ *   git checkout main -- "app/(main)/page.tsx"
+ * Every component the current homepage uses is still in components/.
+ */
+
+const HOME_TITLE = "Allen P. Green, MD | Longevity Evidence Checked"
+const HOME_DESCRIPTION =
+  "A Board-Certified Clinical Pathologist grades longevity therapies and tests on the human evidence: what works, what's early, and what's hype."
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
-  description:
-    "Board-certified Clinical Pathologist specializing in therapeutic plasma exchange for longevity, Alzheimer's, autoimmune conditions, and detoxification.",
+  description: HOME_DESCRIPTION,
   openGraph: {
     title: HOME_TITLE,
-    description:
-      "Board-certified Clinical Pathologist specializing in therapeutic plasma exchange for longevity, Alzheimer's, autoimmune conditions, and detoxification.",
+    description: HOME_DESCRIPTION,
     url: "https://allenpgreenmd.com",
     siteName: "Allen P. Green, MD",
     images: [{ url: "https://allenpgreenmd.com/images/me-and-amicus.jpg", width: 1200, height: 630 }],
@@ -19,33 +37,71 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: HOME_TITLE,
-    description:
-      "Board-Certified Clinical Pathologist at Global Apheresis. Therapeutic plasma exchange for longevity, Alzheimer's, autoimmune conditions, and detox.",
+    description: HOME_DESCRIPTION,
     images: ["https://allenpgreenmd.com/images/me-and-amicus.jpg"],
   },
   alternates: {
     canonical: "https://allenpgreenmd.com",
   },
 }
-import { HeroSection } from "@/components/hero-section"
-import { Ticker } from "@/components/ticker"
-import { PlexSection } from "@/components/plex-section"
-import { BenefitsSection } from "@/components/benefits-section"
-import { ConditionsPreview } from "@/components/conditions-preview"
-import { AboutSection } from "@/components/about-section"
-import { BookFeature } from "@/components/book-feature"
-import { TrainingDifference } from "@/components/training-difference"
-import { ResearchPreview } from "@/components/research-preview"
-import { BlogSection } from "@/components/blog-section"
-import { CTASection } from "@/components/cta-section"
 
-// Scheduled publishing: BlogSection lists the latest three posts, so this page
-// needs the same revalidate window as the blog routes. See lib/blog.ts.
+// Scheduled publishing: "Latest from the blog" lists the newest three posts, so
+// this page needs the same revalidate window as the blog routes. See lib/blog.ts.
 export const revalidate = 900
 
+const CREDENTIALS = [
+  "Board-Certified in Clinical Pathology",
+  "500+ plasma exchanges supervised",
+  "Trained at UT Southwestern",
+  "8 peer-reviewed papers",
+  "Co-author, Old Blood, New Life",
+]
+
+// href is omitted where the piece is not written yet; the card renders without a link.
+const START_HERE: { kicker: string; title: string; sub: string; href?: string }[] = [
+  {
+    kicker: "Flagship essay",
+    title: "500 plasma exchanges later: what the evidence actually supports",
+    sub: "The honest account from inside the treatment room.",
+  },
+  {
+    kicker: "Methodology",
+    title: "How I assign grades, and when I refuse to",
+    sub: "The scale, the four rules, and what an I means.",
+    href: "/evidence/methodology",
+  },
+  {
+    kicker: "Lab medicine",
+    title: "Two clocks, one blood draw: a pathologist's audit of biological age tests",
+    sub: "What these tests can tell you, and why they disagree.",
+  },
+]
+
+const PUBLICATIONS = [
+  {
+    title:
+      "Therapeutic Apheresis in Transition: New Indications and the Emergence of Precision Apheresis",
+    meta: "Transfusion and Apheresis Science, 2026 · Editorial",
+    href: "https://www.trasci.com/article/S1473-0502(26)00112-6/abstract",
+  },
+  {
+    title:
+      "Technological Advances in Selective Plasma Adsorption: The MTx.100 Column and the Emergence of Subtractive Precision Medicine",
+    meta: "Transfusion and Apheresis Science, 2026 · Review",
+    href: "https://www.trasci.com/article/S1473-0502(26)00116-3/abstract",
+  },
+  {
+    title: "Tailoring Caplacizumab Administration Using ADAMTS13 Activity for Immune-Mediated TTP",
+    meta: "Blood Vessels, Thrombosis & Hemostasis, 2024",
+    href: "https://doi.org/10.1016/j.bvth.2024.100010",
+  },
+]
+
 export default function Home() {
+  const latest = getAllPosts().slice(0, 3)
+
   return (
-    <>
+    <main className="v2-page">
       <Script
         id="schema-physician"
         type="application/ld+json"
@@ -137,17 +193,169 @@ export default function Home() {
           }),
         }}
       />
-      <HeroSection />
-      <Ticker />
-      <PlexSection />
-      <BenefitsSection />
-      <ConditionsPreview />
-      <AboutSection />
-      <BookFeature />
-      <TrainingDifference />
-      <ResearchPreview />
-      <BlogSection />
-      <CTASection />
-    </>
+      <V2Header />
+
+      {/* 2. Hero */}
+      <section className="v2-hero">
+        <div className="v2-hero-text">
+          <p className="v2-kicker">Longevity medicine, evidence checked</p>
+          <h1 className="v2-h1">
+            What works in longevity medicine, what&apos;s early, and what&apos;s <em>hype</em>.
+          </h1>
+          <p className="v2-hero-lede">
+            I&apos;m a physician Board-Certified in Clinical Pathology who has supervised over 500
+            plasma exchanges. I like what this field gets right, and I read the methods section
+            before I believe a headline. Longevity medicine deserves the same rigor as every other
+            field of medicine.
+          </p>
+          <div className="v2-hero-form">
+            <V2NewsletterForm
+              source="home-hero"
+              label="Get Reference Range, free once or twice a month"
+            />
+            <p className="v2-form-note">
+              Grades change when the evidence changes. Subscribe and I will tell you which ones
+              moved and why. Join and read Chapter 14 of Old Blood, New Life free.
+            </p>
+          </div>
+          <p className="v2-hero-call">
+            Considering plasma exchange?{" "}
+            <a href={discoveryHref("home-hero")} target="_blank" rel="noopener">
+              Book a Discovery Call
+            </a>
+            .
+          </p>
+        </div>
+        <div className="v2-hero-photo">
+          <Image
+            src="/images/press/dr-green-headshot.jpg"
+            alt="Dr. Allen P. Green, Board-Certified Clinical Pathologist"
+            width={641}
+            height={801}
+            priority
+            sizes="(max-width: 900px) 90vw, 440px"
+          />
+        </div>
+      </section>
+
+      {/* 3. Credentials strip */}
+      <div className="v2-strip">
+        <div className="v2-strip-inner">
+          {CREDENTIALS.map((c) => (
+            <span key={c}>{c}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* 4. Scorecard teaser */}
+      <EvidenceTeaser />
+
+      {/* 5. Start here */}
+      <section id="start" className="v2-section">
+        <h2 className="v2-h2 v2-h2-tight">Start here</h2>
+        <p className="v2-section-lede v2-start-lede">New here? These explain how I think.</p>
+        <div className="v2-grid">
+          {START_HERE.map((card) => {
+            const inner = (
+              <>
+                <span className="v2-kicker v2-kicker-sm">{card.kicker}</span>
+                <span className="v2-card-title">{card.title}</span>
+                <span className="v2-card-sub">{card.sub}</span>
+              </>
+            )
+            return card.href ? (
+              <Link key={card.title} href={card.href} className="v2-card">
+                {inner}
+              </Link>
+            ) : (
+              <div key={card.title} className="v2-card">
+                {inner}
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* 6. Latest from the blog */}
+      <section id="blog" className="v2-section">
+        <div className="v2-section-head v2-section-head-spaced">
+          <h2 className="v2-h2">Latest from the blog</h2>
+          <Link href="/blog" className="v2-link">
+            All posts
+          </Link>
+        </div>
+        <div className="v2-grid">
+          {latest.map((post) => (
+            <Link key={post.slug} href={`/blog/${post.slug}`} className="v2-card v2-card-post">
+              <span className="v2-card-title v2-card-title-post">{post.frontmatter.title}</span>
+              <span className="v2-card-meta">Read the post</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 7. Peer-reviewed research */}
+      <section id="research" className="v2-section">
+        <div className="v2-section-head v2-section-head-research">
+          <span className="v2-kicker v2-kicker-sm">Peer-reviewed research</span>
+          <Link href="/research" className="v2-link">
+            All 8 publications
+          </Link>
+        </div>
+        <div className="v2-grid v2-grid-tight">
+          {PUBLICATIONS.map((p) => (
+            <a
+              key={p.title}
+              href={p.href}
+              target="_blank"
+              rel="noopener"
+              className="v2-card v2-card-pub"
+            >
+              <span className="v2-card-title v2-card-title-pub">{p.title}</span>
+              <span className="v2-card-meta">{p.meta}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* 8. Book + newsletter band */}
+      <section id="book" className="v2-band">
+        <div className="v2-band-inner">
+          <div className="v2-band-book">
+            <Link href="/book" className="v2-band-cover">
+              <Image
+                src={BOOK_COVER.src}
+                alt={BOOK_COVER.alt}
+                width={BOOK_COVER.width}
+                height={BOOK_COVER.height}
+                sizes="180px"
+              />
+            </Link>
+            <div className="v2-band-book-text">
+              <span className="v2-kicker v2-kicker-sm v2-kicker-light">The book</span>
+              <h2 className="v2-band-h2">{BOOK.title}</h2>
+              <p className="v2-band-text">
+                Co-written with Dobri Kiprov, MD. The science of plasma exchange and aging, for
+                patients and physicians.
+              </p>
+              <BookBuyLink placement="home-v2-band" className="v2-button-outline">
+                Buy the book
+              </BookBuyLink>
+            </div>
+          </div>
+          <div className="v2-band-news">
+            <h2 className="v2-band-h2 v2-band-h2-lg">Reference Range</h2>
+            <p className="v2-band-text v2-band-text-lg">
+              Grades change when the evidence changes. Subscribe and I will tell you which ones
+              moved and why, once or twice a month. Join and read Chapter 14 free.
+            </p>
+            <V2NewsletterForm source="home-band" tone="dark" />
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Footer */}
+      <V2Footer />
+    </main>
   )
 }

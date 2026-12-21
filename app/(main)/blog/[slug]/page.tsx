@@ -7,6 +7,8 @@ import Script from "next/script"
 import { NewsletterInline } from "@/components/newsletter-inline"
 import { BookCallout } from "@/components/book-callout"
 import { affiliateHref, discoveryHref } from "@/lib/links"
+import { EvidenceCard } from "@/components/evidence/evidence-card"
+import { getEntryByPostSlug } from "@/content/evidence/scorecard"
 
 /**
  * Scheduled publishing. generateStaticParams below only returns published
@@ -100,6 +102,9 @@ export default async function BlogPostPage({
   // rendered as a component between the two halves. Posts without a marker come
   // back with the whole body in `before` and behave exactly as they did.
   const { before, note: bookNote, after } = splitBookCallout(post.content)
+
+  // Scorecard entries that point at this post get an evidence card above the body.
+  const evidenceEntry = getEntryByPostSlug(slug)
 
   // Split references out of the post body so they can be rendered separately
   const splitReferences = (html: string) => {
@@ -354,6 +359,7 @@ export default async function BlogPostPage({
 
       {/* Content */}
       <article className="post-content-wrapper">
+        {evidenceEntry && <EvidenceCard entry={evidenceEntry} />}
         <div
           className="post-content"
           dangerouslySetInnerHTML={{ __html: htmlContent }}

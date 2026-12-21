@@ -1,0 +1,29 @@
+import { discoveryHref } from "@/lib/links"
+
+/** Footer for the redesigned pages. Address and phone moved here from the old Clinical practice block. */
+export function V2Footer() {
+  return (
+    <footer className="v2-footer">
+      <div className="v2-footer-row">
+        <span>
+          Global Apheresis · 655 Redwood Highway, Suite 370, Mill Valley, CA 94941 ·{" "}
+          <a href="tel:+14154486839">(415) 448-6839</a> ·{" "}
+          <a href={discoveryHref("v2-footer")} target="_blank" rel="noopener">
+            Book a Discovery Call
+          </a>
+        </span>
+        <span className="v2-footer-social">
+          <a href="https://x.com/AllenPGreenMD" target="_blank" rel="noopener">X</a>
+          <a href="https://www.youtube.com/@allenpgreenmd" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.linkedin.com/in/allen-green-md/" target="_blank" rel="noopener">LinkedIn</a>
+        </span>
+      </div>
+      <p className="v2-footer-disclosure">
+        Disclosure: Dr. Green is Associate Medical Director at Global Apheresis, which offers
+        therapeutic plasma exchange. Evidence grades on this site are his own and are not paid
+        placements. Content is educational and is not medical advice.
+      </p>
+      <p>© 2026 Allen P. Green, MD</p>
+    </footer>
+  )
+}
