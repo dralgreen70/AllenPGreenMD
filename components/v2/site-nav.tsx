@@ -13,7 +13,7 @@ import { NAV_ORDER, PLASMA_EXCHANGE_MENU, activeNavKey } from "@/components/v2/n
  *
  * Desktop: inline links, Plasma Exchange as a hover/tap dropdown.
  * Narrow screens (CSS breakpoint in globals.css): a Menu button opens a
- * drawer with every link, the two Plasma Exchange pages listed under their label.
+ * drawer with every link, the Plasma Exchange pages listed under their label.
  */
 export function V2SiteNav() {
   const pathname = usePathname()

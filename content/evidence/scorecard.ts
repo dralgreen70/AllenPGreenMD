@@ -47,7 +47,7 @@ export const GRADE_SCALE: Record<Grade, { label: string; definition: string; col
     label: "Credible signal",
     definition:
       "Meaningful net benefit shown or strongly supported. Replication or longer-term outcome data still pending.",
-    color: "#0891b2",
+    color: "#0e7490",
   },
   C: {
     label: "Early",
@@ -75,7 +75,7 @@ export const REFERENCE_BASELINE = [
   "Blood pressure control",
 ]
 
-const REVIEWED = "2026-12-20"
+const REVIEWED = "2026-12-21"
 
 export const scorecard: ScorecardEntry[] = [
   // ───────────────────────── A: Established ─────────────────────────
@@ -150,7 +150,7 @@ export const scorecard: ScorecardEntry[] = [
     type: "Test",
     verdict: "Each has mortality data behind it; this is the floor",
     rationale:
-      "Each of these has mortality data behind it and a USPSTF A or B recommendation, which is the only reason they share a row. They are not equivalent. Cervical screening prevents cancer outright by removing precursor lesions, lung CT applies only to people with substantial smoking history, and the arguments about mammography frequency and starting age are real and unresolved. What they share is that someone ran the trials and the trials showed fewer deaths. This is the floor, and nothing else on this board has cleared it.",
+      "Each of these has mortality data behind it and a USPSTF A or B recommendation, which is the only reason they share a row. They are not equivalent. Cervical screening prevents cancer outright by removing precursor lesions, lung CT applies only to people with substantial smoking history, and the arguments about mammography frequency and starting age are real and unresolved. What they share is that someone ran the trials and the trials showed fewer deaths. This is the floor, and no other screening test on this board has cleared it.",
     citation:
       "US Preventive Services Task Force. Screening for colorectal cancer: US Preventive Services Task Force recommendation statement. JAMA. 2021;325(19):1965-1977.",
     guidelineChip: "USPSTF A/B",
@@ -259,11 +259,12 @@ export const scorecard: ScorecardEntry[] = [
     grade: "C",
     pageHref: "/tpe-longevity",
     type: "Therapy",
-    verdict: "Strong animal data; human outcome evidence still thin",
+    verdict:
+      "Strong animal data and a first randomized trial; outcome data still to come",
     rationale:
-      "The animal work is strong and it is mine to be honest about. Plasma dilution in aged mice improves muscle, liver and brain measures, and the effect appears to come from removing something in old plasma rather than adding anything young. Human data is a different matter: small series, biomarker endpoints, no controlled trial with a functional or survival outcome. This is the use I am asked about most and the one with the least behind it. **What would move it:** a randomized trial in healthy older adults with a functional endpoint, not an epigenetic clock.",
+      "The animal work is strong. Plasma dilution in aged mice improves muscle, liver and brain measures, and the effect appears to come from removing something in old plasma rather than adding anything young. Human data has started to follow: a randomized, placebo-controlled trial in 42 adults over 50 lowered epigenetic age against placebo, most clearly in the arm that added IVIG. I treat patients for this and I think it has a place in longevity medicine. It sits at C because the human endpoints so far are biomarkers, and no trial has yet measured function or survival. **What would move it:** a randomized trial in older adults with a functional endpoint.",
     citation:
-      "Mehdipour M, Conboy IM, et al. Rejuvenation of three germ layers tissues by exchanging old blood plasma with saline-albumin. Aging (Albany NY). 2020;12(10):8790-8819.",
+      "Mehdipour M, Conboy IM, et al. Rejuvenation of three germ layers tissues by exchanging old blood plasma with saline-albumin. Aging (Albany NY). 2020;12(10):8790-8819. · Fuentealba M, Kiprov D, et al. Multi-omics analysis reveals biomarkers that contribute to biological age rejuvenation in response to single-blinded randomized placebo-controlled therapeutic plasma exchange. Aging Cell. 2025;24(8):e70103.",
     harm: true,
     postSlug: "neutral-blood-exchange-conboy-kiprov",
     featured: true,
@@ -292,6 +293,8 @@ export const scorecard: ScorecardEntry[] = [
     verdict: "Finds real cancers; no survival benefit demonstrated yet",
     rationale:
       "Galleri finds real cancers, including cancers nobody is currently screening for, and it rarely cries wolf: the FDA's analysis puts the false positive rate at 0.15% and the cancer signal origin was correct in over 90% of true positives. It also misses about two thirds of cancers, and NHS-Galleri missed its primary endpoint, finding no reduction in combined stage III and IV diagnoses. Under this rubric the question for a test is whether acting on the result improves outcomes, and no trial has shown that yet. The FDA required a 35,000-participant post-approval study for the same reason.",
+    citation:
+      "US Food and Drug Administration. Summary of Safety and Effectiveness Data, P260005. 2026. · Sasieni P, et al. Effect of screening with multicancer early-detection test on late-stage cancer diagnosis. N Engl J Med. 2026;395(14):1374-1386.",
     guidelineChip: "FDA approved",
     postSlug: "galleri-fda-approved-what-the-numbers-say",
     featured: true,
@@ -305,6 +308,8 @@ export const scorecard: ScorecardEntry[] = [
     verdict: "Blood levels fall in a trial; health benefit unmeasured",
     rationale:
       "A randomized trial of repeated plasma donation showed meaningful reductions in circulating PFAS. That is a genuine finding about a genuine exposure, and it is cheap and low-risk compared with most things on this board. It is also a surrogate: nobody has shown that lowering blood PFAS lowers any disease outcome. **What would move it:** an outcome trial, or at minimum a demonstration that total body burden falls rather than just the circulating fraction.",
+    citation:
+      "Haugen M, et al. Effect of repeated plasma donation on PFAS concentrations in blood donors: a randomized controlled trial. Int J Hyg Environ Health. 2027;279:114950. · Gasiorowski R, et al. Effect of plasma and blood donations on levels of perfluoroalkyl and polyfluoroalkyl substances in firefighters in Australia. JAMA Netw Open. 2022;5(4):e226257.",
     postSlug: "plasma-donation-pfas-norway-trial",
     lastReviewed: REVIEWED,
   },
@@ -339,11 +344,12 @@ export const scorecard: ScorecardEntry[] = [
     name: "Testosterone for men with normal levels",
     grade: "C",
     type: "Therapy",
-    verdict: "Improves lean mass and quality of life; suppresses fertility, raises hematocrit",
+    verdict:
+      "Builds muscle and strength and may lift mood; costs fertility, raises hematocrit",
     rationale:
-      "Population reference ranges are crude, and a symptomatic man in the low-normal range is a different clinical picture from someone chasing supraphysiologic levels. Randomized dose-response work shows real gains in lean mass, strength and quality of life in eugonadal men, so the premise holds and the data is not negative. It stays below B because no hard outcome benefit has been shown in this group and the trade-offs are material: suppression of the hypothalamic-pituitary-gonadal axis, impaired fertility, erythrocytosis, and a commitment to lifelong management. **What would move it:** controlled long-term outcome data in eugonadal men showing net benefit that outweighs the endocrine and hematologic costs.",
+      "A reference range describes a population, not the man in front of you, and I believe testosterone helps some men whose levels are normal. The muscle data is solid: randomized trials in men with normal levels show gains in lean mass and strength that rise with dose, though the largest came at doses above replacement. Mood is a smaller signal. A meta-analysis of 27 randomized trials, covering men with low and normal levels, found a modest reduction in depressive symptoms. The most interesting result is T4DM, which enrolled about 1,000 men at metabolic risk with testosterone of 14 nmol/L (about 400 ng/dL) or lower and no pathological hypogonadism. At two years 12% had type 2 diabetes on testosterone against 21% on placebo, and the effect did not depend on where a man's level started.\n\nThe evidence on the other side is randomized too. TRAVERSE did not reproduce the diabetes result in men with hypogonadism, and trials in older men with low or low-normal levels mostly found no gain in function or quality of life. In T4DM, 22% of treated men crossed a hematocrit safety threshold against 1% on placebo. Treatment also suppresses sperm production, which matters to any man who still wants children. **What would move it:** a long-term trial in symptomatic men with normal levels, measuring how they feel and function against those costs.",
     citation:
-      "Bhasin S, et al. Testosterone dose-response relationships in healthy young men. Am J Physiol Endocrinol Metab. 2001;281(6):E1172-E1181.",
+      "Bhasin S, et al. N Engl J Med. 1996;335(1):1-7. · Bhasin S, et al. Am J Physiol Endocrinol Metab. 2001;281(6):E1172-E1181. · Walther A, et al. JAMA Psychiatry. 2019;76(1):31-40. · Wittert G, et al. (T4DM) Lancet Diabetes Endocrinol. 2021;9(1):32-45. · Bhasin S, et al. (TRAVERSE diabetes substudy) JAMA Intern Med. 2024;184(4):353-362. · Emmelot-Vonk MH, et al. JAMA. 2008;299(1):39-52. · Basaria S, et al. (TEAAM) JAMA. 2015;314(6):570-581.",
     harm: true,
     lastReviewed: REVIEWED,
   },
@@ -383,6 +389,19 @@ export const scorecard: ScorecardEntry[] = [
     citation:
       "Justice JN, et al. Senolytics in idiopathic pulmonary fibrosis: results from a first-in-human, open-label, pilot study. EBioMedicine. 2019;40:554-563.",
     harm: true,
+    lastReviewed: REVIEWED,
+  },
+  {
+    id: "epigenetic-clocks-serial",
+    name: "Epigenetic clocks, repeated draws read as a trend",
+    grade: "C",
+    type: "Test",
+    verdict: "Useful for studying an intervention; acting on the trend is untested",
+    rationale:
+      "This is the right way to use these tests to study an intervention: several baseline draws, several follow-ups, the same lab, the same clock and the same time of day, taken after the acute effects of a treatment have passed. Random noise averages down across repeated draws, and the reliability-corrected versions of these clocks bring most replicates within 1.5 years of each other. What you get is a trend worth reading. No single result, good or bad, should be taken as the answer. It is a C because no trial has shown that acting on the trend improves an outcome. **What would move it:** a trial randomizing people to clock-guided care against usual care, with a clinical endpoint.",
+    citation:
+      "Higgins-Chen AT, et al. Nat Aging. 2022;2(7):644-661. · Koncevičius K, et al. Epigenetic age oscillates during the day. Aging Cell. 2024;23(7):e14170.",
+    postSlug: "two-clocks-one-blood-draw",
     lastReviewed: REVIEWED,
   },
   {
@@ -443,6 +462,8 @@ export const scorecard: ScorecardEntry[] = [
     verdict: "A finding in one in three; cancer in one in seventy-five",
     rationale:
       "A pooled review of more than 6,000 screening whole-body MRI examinations in asymptomatic people found 17,961 abnormal findings. Of those, 91% were benign, 9% required further investigation, and the histologically confirmed cancer rate was 1.1%. A 2026 meta-analysis of 4,463 screened participants put confirmed malignancy at 1.4%. So you have about a one in three chance of leaving with something to worry about, roughly a one in seventy-five chance it is cancer, and no evidence the exercise extends your life. The ACR position is that there is not sufficient evidence to justify recommending total body screening in people without symptoms, risk factors or relevant family history.",
+    citation:
+      "Kwee RM, Kwee TC. Whole-body MRI for preventive health screening: a systematic review of the literature. J Magn Reson Imaging. 2019;50(5):1489-1503. · Zugni F, et al. Whole-body magnetic resonance imaging (WB-MRI) for cancer screening in asymptomatic subjects of the general population. Cancer Imaging. 2020;20(1):34. · The diagnostic yield of whole-body MRI as a multi-disease screening modality. J Gen Intern Med. 2026. doi:10.1007/s11606-026-10802-y. · American College of Radiology. Statement on screening total body MRI. April 2023.",
     guidelineChip: "ACR: insufficient evidence",
     harm: true,
     postSlug: "full-body-mri-screening-evidence",
@@ -451,13 +472,17 @@ export const scorecard: ScorecardEntry[] = [
   },
   {
     id: "epigenetic-clocks",
-    name: "Epigenetic clocks to track an intervention",
+    name:
+      "Epigenetic clocks, one test before and one after",
     grade: "D",
     type: "Test",
     verdict: "The noise floor is larger than the signal",
     rationale:
-      "As a classifier of biological age across a population, methylation clocks measure something real. As a tool for tracking whether an intervention worked in one person, they fail on arithmetic: the within-person variation between draws is comparable to the effect size anyone is trying to detect. A result that moves two years in either direction tells you almost nothing about what you did in between. This is a grade about the use, not the science. Clocks are a legitimate research instrument being sold as a personal scoreboard.",
-    postSlug: "biomarker-question",
+      "As a classifier of biological age across a population, methylation clocks measure something real. As a single before-and-after comparison in one person, they fail on arithmetic. On the original versions of six prominent clocks, technical noise alone moved replicates of the same sample by up to nine years, which is larger than the effect anyone is trying to detect. One pair of numbers tells you almost nothing about what you did in between. This is a grade about the shortcut, not the science. The version done properly has its own row at C.",
+    citation:
+      "Higgins-Chen AT, et al. A computational solution for bolstering reliability of epigenetic clocks: implications for clinical trials and longitudinal tracking. Nat Aging. 2022;2(7):644-661.",
+    postSlug:
+      "two-clocks-one-blood-draw",
     lastReviewed: REVIEWED,
   },
   {
@@ -492,7 +517,9 @@ export const scorecard: ScorecardEntry[] = [
     type: "Therapy",
     verdict: "Sold as filtration; the device exchanges gas, it cannot filter",
     rationale:
-      "EBOO is marketed as filtering the blood. The circuit is a gas exchanger: it oxygenates and ozonates, it does not remove solutes, and there is no filtering mechanism doing what the marketing describes. No controlled human trial supports the clinical claims made for it. Ozone itself is classified under 21 CFR 801.415 as a toxic gas with no known useful medical application, which is an unusual thing to find at the centre of a wellness treatment.",
+      "EBOO is marketed as filtering the blood. The circuit is a gas exchanger: it oxygenates and ozonates, it does not remove solutes, and there is no filtering mechanism doing what the marketing describes. No controlled trial has tested it as filtration or detox. The one randomized trial, 28 patients in 2005, was for skin lesions in peripheral artery disease and has never been independently replicated. Ozone itself is classified under 21 CFR 801.415 as a toxic gas with no known useful medical application, which is an unusual thing to find at the centre of a wellness treatment.",
+    citation:
+      "Di Paolo N, et al. Extracorporeal blood oxygenation and ozonation (EBOO): a controlled trial in patients with peripheral artery disease. Int J Artif Organs. 2005;28(10):1039-1050. · 21 CFR 801.415, Maximum acceptable level of ozone.",
     harm: true,
     postSlug: "is-eboo-blood-filtration",
     featured: true,
@@ -518,6 +545,8 @@ export const scorecard: ScorecardEntry[] = [
     verdict: "Sold as personalized nutrition; the science cannot carry the claims",
     rationale:
       "Sequencing a stool sample tells you what was in that stool sample. Turning that into personalized nutrition advice requires validated thresholds linking specific taxa to specific outcomes, and those do not exist. Results are unstable between samples, between labs, and between sequencing methods. The underlying science is genuinely exciting and genuinely early, and nothing about it currently supports a consumer report that tells you which foods to eat.",
+    citation:
+      "Porcari S, et al. International consensus statement on microbiome testing in clinical practice. Lancet Gastroenterol Hepatol. 2025;10(2):154-167.",
     lastReviewed: REVIEWED,
   },
   {
@@ -540,6 +569,8 @@ export const scorecard: ScorecardEntry[] = [
     verdict: "Vitamins and saline; the premise has no support",
     rationale:
       "These are vitamins and saline. The premise, that healthy people accumulate toxins that intravenous micronutrients clear, has no support: the liver and kidneys do that work, and nothing in a standard infusion bag accelerates it. Oral absorption is adequate for every component in anyone with a functioning gut. The route adds line-associated infection risk without adding benefit.",
+    citation:
+      "Ali A, et al. Intravenous micronutrient therapy (Myers' Cocktail) for fibromyalgia: a placebo-controlled pilot study. J Altern Complement Med. 2009;15(3):247-257 (34 patients; no significant difference from placebo). Cited as the closest controlled trial; none tests a detox claim.",
     harm: true,
     lastReviewed: REVIEWED,
   },
@@ -672,13 +703,31 @@ export const PLASMA_EXCHANGE_INDICATIONS: {
     id: "plasma-exchange-longevity",
     label: "Longevity and healthy aging",
     restsOn:
-      "The animal work is strong and the mechanism is real. Human outcome data is thin, and this is the use I am most often asked about.",
+      "Strong animal work, a real mechanism, and one randomized trial showing lower epigenetic age. No functional or survival data yet. I treat patients for this and tell them exactly that.",
   },
   {
     id: "plasma-exchange-microplastics",
     label: "Microplastic burden",
     restsOn:
       "Circulating particles fall at higher starting burdens. At low ones the apheresis tubing leaches particles back in. Whether any of it changes health is unstudied.",
+  },
+]
+
+/**
+ * Epigenetic clocks are graded by how they are used, so posts about them show
+ * both rows, the same way plasma exchange shows all four.
+ */
+export const EPIGENETIC_CLOCK_USES: typeof PLASMA_EXCHANGE_INDICATIONS = [
+  {
+    id: "epigenetic-clocks-serial",
+    label: "Repeated draws, read as a trend",
+    restsOn:
+      "Several baselines, several follow-ups, same lab, same clock, same time of day. A sound way to study an intervention. No trial has tested whether acting on the trend helps.",
+  },
+  {
+    id: "epigenetic-clocks",
+    label: "One test before, one test after",
+    restsOn: "Technical noise can be larger than the effect. One pair of numbers cannot carry a conclusion.",
   },
 ]
 
@@ -708,6 +757,10 @@ export function getEntryByPostSlug(slug: string): ScorecardEntry | undefined {
 
 export function isPlasmaExchangeEntry(entry: ScorecardEntry): boolean {
   return PLASMA_EXCHANGE_INDICATIONS.some((i) => i.id === entry.id)
+}
+
+export function isEpigeneticClockEntry(entry: ScorecardEntry): boolean {
+  return EPIGENETIC_CLOCK_USES.some((i) => i.id === entry.id)
 }
 
 export function getFeatured(): ScorecardEntry[] {

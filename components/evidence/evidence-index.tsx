@@ -122,8 +122,8 @@ export function EvidenceIndex({ publishedSlugs }: { publishedSlugs: string[] }) 
                         </svg>
                       </span>
                     </div>
-                    {isOpen && (
-                      <div className="ev-row-body" id={bodyId}>
+                    {/* Always rendered so the reasoning is in the page HTML; hidden until opened. */}
+                    <div className="ev-row-body" id={bodyId} hidden={!isOpen}>
                         <RichText text={entry.rationale} />
                         {entry.citation && <p className="ev-citation">{entry.citation}</p>}
                         {entry.previousGrade && entry.changedOn && (
@@ -149,8 +149,7 @@ export function EvidenceIndex({ publishedSlugs }: { publishedSlugs: string[] }) 
                             <Link href="/tpe">How the procedure works</Link>
                           </p>
                         )}
-                      </div>
-                    )}
+                    </div>
                   </div>
                 )
               })}

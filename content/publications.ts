@@ -31,7 +31,7 @@ export const FEATURED_PUBLICATIONS: Publication[] = [
       "Technological Advances in Selective Plasma Adsorption: The MTx.100 Column and the Emergence of Subtractive Precision Medicine",
     authors: "Kiprov DD, Green AP, Boyinapalli P",
     journal: "Transfusion and Apheresis Science",
-    desc: "Reviews selective adsorption as a move beyond non-selective exchange — targeting pathogenic cytokines and protein-bound toxins while sparing immunoglobulins, coagulation factors, and albumin.",
+    desc: "Reviews selective adsorption as a move beyond non-selective exchange, targeting pathogenic cytokines and protein-bound toxins while sparing immunoglobulins, coagulation factors, and albumin.",
     link: "https://www.trasci.com/article/S1473-0502(26)00116-3/abstract",
   },
   {

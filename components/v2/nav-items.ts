@@ -13,6 +13,10 @@ export interface NavLinkItem {
 export const PLASMA_EXCHANGE_MENU = [
   { href: "/tpe", label: "What is TPE?" },
   { href: "/research/tpe-evidence", label: "The Science of TPE" },
+  { href: "/tpe-alzheimers", label: "Alzheimer's Disease" },
+  { href: "/tpe-longevity", label: "Longevity" },
+  { href: "/tpe-autoimmune", label: "Autoimmune Conditions" },
+  { href: "/tpe-detox", label: "Detoxification" },
 ]
 
 /** Top-level order. Plasma Exchange (key "tpe") renders as a dropdown of PLASMA_EXCHANGE_MENU. */
@@ -23,7 +27,7 @@ export const NAV_ORDER: (NavLinkItem | { key: "tpe"; label: string })[] = [
   { key: "research", label: "Research", href: "/research" },
   { key: "book", label: "The Book", href: "/book" },
   { key: "about", label: "About", href: "/about" },
-  { key: "contact", label: "Work With Me", href: "/contact" },
+  { key: "contact", label: "Contact", href: "/contact" },
 ]
 
 function under(pathname: string, base: string): boolean {

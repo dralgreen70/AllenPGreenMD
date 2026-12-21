@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const fuentealbaResults = [
   {
     headline: "Up to 2.6 years of biological age reduction",
-    subline: "measured across epigenetic clocks",
+    subline: "in the plasma exchange plus IVIG arm, measured across epigenetic clocks",
     detail: "Randomized, placebo-controlled",
   },
   {
@@ -80,7 +80,7 @@ const mechanismCards = [
   {
     icon: '<path d="M21.5 2v6h-6"/><path d="M2.5 22v-6h6"/><path d="M22.1 11.5A10 10 0 0 0 3.5 4.3l-1 1.2"/><path d="M1.9 12.5a10 10 0 0 0 18.6 7.2l1-1.2"/>',
     title: "Epigenetic Rejuvenation",
-    desc: "The Fuentealba et al. study showed that TPE produces measurable changes in the epigenome, the chemical modifications that control which genes are turned on or off. These epigenetic changes are reflected in biological age clocks, the most validated tools for measuring how fast your body is truly aging. TPE shifted these clocks younger by up to 2.6 years.",
+    desc: "The Fuentealba et al. study showed that TPE produces measurable changes in the epigenome, the chemical modifications that control which genes are turned on or off. These epigenetic changes are reflected in biological age clocks, which estimate aging from DNA methylation. Plasma exchange combined with IVIG shifted these clocks younger by up to 2.6 years.",
   },
 ]
 
@@ -140,7 +140,7 @@ export default function TpeLongevityPage() {
               Research has demonstrated that replacing aged plasma with albumin
               solution rejuvenates tissues, activates stem cells, and measurably
               reduces biological age, by up to 2.6 years in a randomized
-              controlled trial.
+              controlled trial when combined with IVIG.
             </p>
             <div className="tpe-hero-anchor reveal">
               <p className="body-lg">
@@ -518,11 +518,12 @@ export default function TpeLongevityPage() {
                 <div className="process-step-num">MONITORING</div>
                 <h3>Objective Measurement</h3>
                 <p>
-                  Biological age and relevant biomarkers are tracked at baseline
-                  and over time. This objective measurement allows Dr. Green to
-                  assess your response to treatment and adjust your protocol
-                  accordingly. The goal is not guesswork: it is
-                  measurable, data-driven optimization.
+                  Biological age tests are most useful as a series. Dr. Green
+                  looks for repeated draws before and after treatment, at the
+                  same lab and time of day, once the immediate effects of a
+                  procedure have passed. He reads the trend alongside symptoms,
+                  function, and standard labs. No single number decides your
+                  protocol.
                 </p>
               </div>
               <div className="alz-protocol-card reveal reveal-d4">

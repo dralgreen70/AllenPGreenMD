@@ -18,7 +18,7 @@ Fair questions. Plasmapheresis, more precisely called [therapeutic plasma exchan
 
 So here's the straightforward breakdown I'd want if I were in your position.
 
-**In short:** a single therapeutic plasma exchange (TPE) session in the U.S. typically costs **$6,000 to $12,000**. The price depends on the level of physician oversight, geography, and whether lab work is included. TPE for longevity or detoxification is rarely covered by insurance, so most patients pay out of pocket.
+**In short:** a single therapeutic plasma exchange (TPE) session in the U.S. typically costs **$6,000 to $12,000**. The price depends on the level of physician oversight, geography, and whether lab work is included. TPE for longevity or detoxification is rarely covered by insurance, so most patients pay out of pocket. To see how strong the evidence is for each use before you spend anything, check [my evidence scorecard](/evidence).
 
 ## What TPE Actually Costs
 

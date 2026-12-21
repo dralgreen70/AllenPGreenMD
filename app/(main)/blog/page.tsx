@@ -289,7 +289,7 @@ export default function BlogPage() {
             style={{
               maxWidth: "600px",
               margin: "1rem auto 2rem",
-              color: "var(--text-secondary)",
+              color: "rgba(246, 244, 240, 0.75)",
             }}
           >
             Schedule a complimentary discovery call with our clinical team to

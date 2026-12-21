@@ -7,6 +7,8 @@ import { BOOK, BOOK_COVER } from "@/lib/book"
 import { discoveryHref } from "@/lib/links"
 import { FEATURED_PUBLICATIONS } from "@/content/publications"
 import { BookBuyLink } from "@/components/book-buy-link"
+import { getEntry } from "@/content/evidence/scorecard"
+import { GradeBadge } from "@/components/evidence/scorecard-ui"
 import { EvidenceTeaser } from "@/components/evidence/evidence-teaser"
 import { V2NewsletterForm } from "@/components/v2/newsletter-form"
 
@@ -65,7 +67,7 @@ const START_HERE: { kicker: string; title: string; sub: string; href: string }[]
   },
   {
     kicker: "Methodology",
-    title: "How I assign grades, and when I refuse to",
+    title: "How I assign grades",
     sub: "The scale, the four rules, and what an I means.",
     href: "/evidence/methodology",
   },
@@ -74,6 +76,34 @@ const START_HERE: { kicker: string; title: string; sub: string; href: string }[]
     title: "Two clocks, one blood draw: a pathologist's audit of biological age tests",
     sub: "What these tests can tell you, and why they disagree.",
     href: "/blog/two-clocks-one-blood-draw",
+  },
+]
+
+/** Plasma exchange cards. Grades are read from the scorecard, never typed here. */
+const TPE_CARDS: { entryId: string; title: string; sub: string; href: string }[] = [
+  {
+    entryId: "plasma-exchange-asfa-category-i",
+    title: "Autoimmune and neurologic disease",
+    sub: "First-line treatment for TTP, Guillain-Barré and myasthenic crisis.",
+    href: "/tpe-autoimmune",
+  },
+  {
+    entryId: "plasma-exchange-alzheimers",
+    title: "Alzheimer's disease",
+    sub: "The AMBAR trial, the protocol, and how it compares with the approved drugs.",
+    href: "/tpe-alzheimers",
+  },
+  {
+    entryId: "plasma-exchange-longevity",
+    title: "Longevity",
+    sub: "Strong animal data, a first randomized trial, and what comes next.",
+    href: "/tpe-longevity",
+  },
+  {
+    entryId: "plasma-exchange-microplastics",
+    title: "Environmental toxins",
+    sub: "What plasma exchange removes, and what the studies show so far.",
+    href: "/tpe-detox",
   },
 ]
 
@@ -96,7 +126,11 @@ function PostIcon() {
 }
 
 export default function Home() {
-  const latest = getAllPosts().slice(0, 3)
+  // Start Here already features these posts, so the latest list skips them.
+  const startHere = new Set(START_HERE.map((c) => c.href))
+  const latest = getAllPosts()
+    .filter((p) => !startHere.has(`/blog/${p.slug}`))
+    .slice(0, 3)
 
   return (
     <main className="v2-page">
@@ -157,7 +191,7 @@ export default function Home() {
             "@id": "https://allenpgreenmd.com/#clinic",
             name: "Global Apheresis",
             url: "https://www.globalapheresis.com",
-            telephone: "+14159281352",
+            telephone: "+14154486839",
             email: "DrGreen@allenpgreenmd.com",
             address: {
               "@type": "PostalAddress",
@@ -215,13 +249,17 @@ export default function Home() {
               read Chapter 14 of Old Blood, New Life free.
             </p>
           </div>
-          <p className="v2-hero-call">
-            Considering plasma exchange?{" "}
-            <a href={discoveryHref("home-hero")} target="_blank" rel="noopener">
+          <div className="v2-hero-call">
+            <span>Considering plasma exchange?</span>
+            <a
+              href={discoveryHref("home-hero")}
+              target="_blank"
+              rel="noopener"
+              className="v2-button-line"
+            >
               Book a Discovery Call
             </a>
-            .
-          </p>
+          </div>
         </div>
         <div className="v2-hero-photo">
           <Image
@@ -247,7 +285,47 @@ export default function Home() {
       {/* 4. Scorecard teaser */}
       <EvidenceTeaser />
 
-      {/* 5. Start here */}
+      {/* 5. Plasma exchange */}
+      <section id="plasma-exchange" className="v2-section" aria-labelledby="v2-tpe-heading">
+        <div className="v2-section-head">
+          <h2 id="v2-tpe-heading" className="v2-h2">
+            Plasma exchange
+          </h2>
+          <Link href="/tpe" className="v2-link">
+            What is TPE?
+          </Link>
+        </div>
+        <p className="v2-section-lede v2-start-lede">
+          Therapeutic plasma exchange is my primary procedure and the subject of my book. It removes
+          your plasma, along with the antibodies, inflammatory proteins and other factors it carries,
+          and replaces it with albumin. I trained in it at UT Southwestern and practice at Global
+          Apheresis alongside Dr. Dobri Kiprov.
+        </p>
+        <div className="v2-grid v2-grid-4">
+          {TPE_CARDS.map((card) => {
+            const entry = getEntry(card.entryId)
+            return (
+              <Link key={card.href} href={card.href} className="v2-card">
+                {entry && <GradeBadge grade={entry.grade} />}
+                <span className="v2-card-title v2-card-title-sm">{card.title}</span>
+                <span className="v2-card-sub">{card.sub}</span>
+              </Link>
+            )
+          })}
+        </div>
+        <p className="v2-tpe-cta">
+          <a
+            href={discoveryHref("home-tpe")}
+            target="_blank"
+            rel="noopener"
+            className="v2-button v2-button-a"
+          >
+            Book a Discovery Call
+          </a>
+        </p>
+      </section>
+
+      {/* 6. Start here */}
       <section id="start" className="v2-section">
         <h2 className="v2-h2 v2-h2-tight">Start here</h2>
         <p className="v2-section-lede v2-start-lede">New here? These explain how I think.</p>
@@ -264,7 +342,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. Latest from the blog */}
+      {/* 7. Latest from the blog */}
       <section id="blog" className="v2-section">
         <div className="v2-section-head v2-section-head-spaced">
           <h2 className="v2-h2">Latest from the blog</h2>
@@ -323,7 +401,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. Peer-reviewed research */}
+      {/* 8. Peer-reviewed research */}
       <section id="research" className="v2-section">
         <div className="v2-section-head v2-section-head-research">
           <span className="v2-kicker v2-kicker-sm">Peer-reviewed research</span>
@@ -373,7 +451,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. Book + newsletter band */}
+      {/* 9. Book + newsletter band */}
       <section id="book" className="v2-band">
         <div className="v2-band-inner">
           <div className="v2-band-book">
@@ -412,7 +490,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. Footer */}
     </main>
   )
 }

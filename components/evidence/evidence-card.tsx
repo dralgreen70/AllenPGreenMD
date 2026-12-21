@@ -1,10 +1,12 @@
 import Link from "next/link"
 import {
+  EPIGENETIC_CLOCK_USES,
   GRADE_SCALE,
   PLASMA_EXCHANGE_CARD_NOTES,
   PLASMA_EXCHANGE_INDICATIONS,
   formatReviewDate,
   getEntry,
+  isEpigeneticClockEntry,
   isPlasmaExchangeEntry,
   type ScorecardEntry,
 } from "@/content/evidence/scorecard"
@@ -13,10 +15,16 @@ import { EntryChips, GradeBadge } from "@/components/evidence/scorecard-ui"
 /**
  * Evidence card at the top of a blog post whose slug is the postSlug of a
  * scorecard entry. Plasma exchange is graded per indication, so its posts get
- * the four-row indication table instead of a single letter.
+ * the four-row indication table instead of a single letter. Epigenetic clocks are
+ * graded by use, so their posts get the same table with both uses.
  */
 export function EvidenceCard({ entry }: { entry: ScorecardEntry }) {
-  const perIndication = isPlasmaExchangeEntry(entry)
+  const isPlasma = isPlasmaExchangeEntry(entry)
+  const rows = isPlasma
+    ? PLASMA_EXCHANGE_INDICATIONS
+    : isEpigeneticClockEntry(entry)
+      ? EPIGENETIC_CLOCK_USES
+      : null
   return (
     <aside className="ev-card" aria-label="Evidence card">
       <div className="ev-card-head">
@@ -24,24 +32,28 @@ export function EvidenceCard({ entry }: { entry: ScorecardEntry }) {
         <span className="ev-card-date">Last reviewed {formatReviewDate(entry.lastReviewed)}</span>
       </div>
 
-      {perIndication ? (
+      {rows ? (
         <>
           <div className="ev-card-body">
             <table className="ev-card-table">
-              <caption>Graded by indication. One letter for the whole procedure would be dishonest.</caption>
+              <caption>
+                {isPlasma
+                  ? "Graded by indication. One letter for the whole procedure would be dishonest."
+                  : "Graded by how the test is used. The method decides whether the number means anything."}
+              </caption>
               <thead>
                 <tr>
-                  <th scope="col">Indication</th>
+                  <th scope="col">{isPlasma ? "Indication" : "How it is used"}</th>
                   <th scope="col" className="ev-card-gradecol">Grade</th>
                   <th scope="col">What that rests on</th>
                 </tr>
               </thead>
               <tbody>
-                {PLASMA_EXCHANGE_INDICATIONS.map(({ id, label, detail, restsOn }) => {
+                {rows.map(({ id, label, detail, restsOn }) => {
                   const row = getEntry(id)
                   if (!row) return null
                   return (
-                    <tr key={id} className={row.id === entry.id ? "is-current" : undefined}>
+                    <tr key={id} className={isPlasma && row.id === entry.id ? "is-current" : undefined}>
                       <td className="ev-card-indication">
                         <Link href={`/evidence#${row.id}`}>{label}</Link>
                         {detail && <span className="ev-card-detail">{detail}</span>}
@@ -59,7 +71,7 @@ export function EvidenceCard({ entry }: { entry: ScorecardEntry }) {
               </tbody>
             </table>
           </div>
-          <div className="ev-card-notes">
+          {isPlasma && <div className="ev-card-notes">
             {PLASMA_EXCHANGE_CARD_NOTES.map((n) => (
               <div key={n.kicker}>
                 <span className="ev-card-note-kicker">{n.kicker}</span>
@@ -67,7 +79,7 @@ export function EvidenceCard({ entry }: { entry: ScorecardEntry }) {
                 <span className="ev-card-note-text">{n.text}</span>
               </div>
             ))}
-          </div>
+          </div>}
         </>
       ) : (
         <div className="ev-card-body ev-card-single">

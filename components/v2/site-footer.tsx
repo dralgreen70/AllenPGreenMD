@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { discoveryHref } from "@/lib/links"
+import { PLASMA_EXCHANGE_MENU } from "@/components/v2/nav-items"
 
 /** Site-wide footer, rendered once by app/(main)/layout.tsx. Address and phone moved here from the old Clinical practice block. */
 export function V2Footer() {
@@ -19,6 +20,13 @@ export function V2Footer() {
           <a href="https://www.linkedin.com/in/allen-green-md/" target="_blank" rel="noopener">LinkedIn</a>
         </span>
       </div>
+      <nav aria-label="Plasma exchange" className="v2-footer-links">
+        {PLASMA_EXCHANGE_MENU.map((item) => (
+          <Link key={item.href} href={item.href}>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
       <nav aria-label="Footer" className="v2-footer-links">
         <Link href="/providers">For Providers</Link>
         <Link href="/media-kit">Press Kit</Link>

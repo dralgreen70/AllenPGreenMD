@@ -19,7 +19,7 @@ This post explains what inuspheresis actually is, where it's available, and how 
 
 If you have arrived here because of the death of Giorgos Mazonakis in Athens, which involved an inuspheresis device, I have written separately about [what the published safety data show and what that case does and does not tell us](/blog/athens-plasma-exchange-safety). This post is about the technology itself.
 
-**In short:** inuspheresis is a proprietary form of double filtration plasmapheresis, developed in Europe and not currently available in the United States. It returns your own albumin rather than replacing it, so anything albumin-sized or albumin-bound comes back with it. Therapeutic plasma exchange discards the plasma whole and replaces it with fresh albumin.
+**In short:** inuspheresis is a proprietary form of double filtration plasmapheresis, developed in Europe and not currently available in the United States. It returns your own albumin rather than replacing it, so anything albumin-sized or albumin-bound comes back with it. Therapeutic plasma exchange discards the plasma whole and replaces it with fresh albumin. I grade the evidence for plasma exchange, use by use, on [my evidence scorecard](/evidence).
 
 ## What Is Inuspheresis?
 

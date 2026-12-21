@@ -116,7 +116,9 @@ export default function MethodologyPage() {
             procedure would be dishonest. Plasma exchange is an A for the diseases where it is
             standard of care and a C for longevity. Testosterone is an A for diagnosed hypogonadism
             and a C for men with normal levels. Where the industry sells a different indication than
-            the one with the evidence, both get a row.
+            the one with the evidence, both get a row. The same goes for how a test is used: an
+            epigenetic clock run once before and once after is a D, and repeated draws read as a trend
+            are a C.
           </p>
 
           <h2>Where my judgment enters</h2>

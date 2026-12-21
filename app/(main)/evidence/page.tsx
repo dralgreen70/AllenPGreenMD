@@ -84,8 +84,8 @@ export default function EvidencePage() {
             ))}
           </div>
           <p className="v2-baseline-foot">
-            Nothing below this line has evidence approaching these four. That is the context every
-            grade on this page should be read in.
+            These four apply to nearly everyone and come before anything graded below. Read every grade
+            on this page in that context.
           </p>
         </div>
       </section>

@@ -20,8 +20,8 @@ export function EvidenceTeaser() {
         </Link>
       </div>
       <p className="v2-section-lede">
-        Every therapy, test and practice the industry sells, graded on one question: does it improve
-        human health outcomes once the harms are counted?
+        The therapies, tests and practices longevity medicine sells, graded on one question: does it
+        improve human health outcomes once the harms are counted?
       </p>
       <p className="v2-count">{summaryLine()}</p>
       <div className="v2-teaser-rows">

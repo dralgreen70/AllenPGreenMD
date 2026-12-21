@@ -3,6 +3,7 @@ title: "The Biomarker Question: How Do We Measure Success with Therapeutic Plasm
 metaTitle: "Measuring TPE Success: The Biomarker Question"
 ogTitle: "Measuring TPE Success: The Biomarker Question | Dr. Green"
 date: "2026-02-11"
+updated: "2026-12-21"
 author: "Dr. Allen P. Green"
 excerpt: "Beyond biological clocks and blood panels: a physician's guide to tracking what therapeutic plasma exchange actually changes, and why your lived experience may be the most important biomarker of all."
 description: "Beyond biological clocks and blood panels -- a physician's guide to tracking what plasma exchange actually changes in your body."
@@ -20,7 +21,7 @@ It's a fair question. We live in an era of quantified health -- continuous gluco
 
 The answer is more nuanced than you might expect. And understanding why tells us something profound about aging itself.
 
-**In short:** there is no single validated biomarker that tells you plasma exchange worked. Biological age clocks are promising but unstandardized, and different clocks disagree. The practical approach is daily tracking of energy, clarity, sleep, and physical capacity, standard labs for safety, and biological age testing at baseline and after a series.
+**In short:** there is no single validated biomarker that tells you plasma exchange worked. Biological age clocks are promising but unstandardized, and different clocks disagree. The practical approach is daily tracking of energy, clarity, sleep, and physical capacity, standard labs for safety, and, if you want to use biological age tests, repeated draws read as a trend.
 
 ---
 
@@ -31,6 +32,8 @@ Let's start with what we do have: **biological aging clocks**. These epigenetic 
 The research is promising. A 2022 study provided the first clinical evidence that TPE reduces human biological age, measured through a novel panel of protein biomarkers rather than epigenetic clocks. A 2025 multi-omics analysis then examined biological age across 35 epigenetic clocks and found significant rejuvenation with TPE combined with IVIG -- reducing biological age by roughly 1.3 years with TPE alone and about 2.6 years when TPE was paired with IVIG. These clocks have been validated in large studies to predict health outcomes and mortality.
 
 But there are real limitations. There's no clinical standardization -- unlike cholesterol or blood sugar, there's no consensus on which clock is "best" or what specific values mean for your health. Tests run $300--500, making frequent monitoring expensive. Different clocks can also give different results, and we're still learning which are most clinically meaningful. While they correlate with health outcomes in large populations, we don't yet know whether improving your clock score definitively improves your healthspan.
+
+There is also the noise in the test itself. One reading before treatment and one after cannot separate a real change from ordinary variation. I cover how to do it properly in [my audit of biological age tests](/blog/two-clocks-one-blood-draw).
 
 Aging clocks show genuine promise, but they remain an emerging tool. The field is actively working to understand what the numbers mean and how they should guide treatment decisions.
 
@@ -134,7 +137,7 @@ Given the current state of biomarker science, here's my practical approach with 
 
 **Add standard lab work for safety and general health.** Inflammatory markers (CRP, ESR), a metabolic panel, liver and kidney function, a complete blood count, and thyroid function if relevant won't tell you whether you're biologically younger, but they track overall health and can identify any concerns.
 
-**Consider advanced options selectively.** Biological age testing ($300--500) is worth considering at baseline and after your initial series of procedures -- use the same company each time for consistency, and don't let a single number define your experience. Toxin testing is most valuable for patients with known occupational exposures: firefighters, agricultural workers, industrial workers, or those near contaminated sites. Advanced inflammatory markers like IL-6, TNF-alpha, and oxidized LDL, or cardiovascular markers like ApoB and Lp(a), are useful for patients with specific concerns but aren't essential for most.
+**Consider advanced options selectively.** Biological age testing ($300--500 per test) can be worth doing if you do it as a series: more than one draw before treatment, more than one after, at the same company and the same time of day, and not in the days right after a procedure. Read the trend across draws, and don't take any single number as gospel. Toxin testing is most valuable for patients with known occupational exposures: firefighters, agricultural workers, industrial workers, or those near contaminated sites. Advanced inflammatory markers like IL-6, TNF-alpha, and oxidized LDL, or cardiovascular markers like ApoB and Lp(a), are useful for patients with specific concerns but aren't essential for most.
 
 For patients using TPE for a specific condition -- autoimmune disease, long COVID, recent toxin exposure -- disease-specific biomarkers become more important, and we tailor monitoring accordingly.
 
