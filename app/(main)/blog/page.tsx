@@ -5,7 +5,7 @@ import Script from "next/script"
 import type { Metadata } from "next"
 import { discoveryHref } from "@/lib/links"
 
-const BLOG_TITLE = "The Apheresis Report | Allen P. Green, MD"
+const BLOG_TITLE = "Reference Range | Allen P. Green, MD"
 
 export const metadata: Metadata = {
   title: BLOG_TITLE,
@@ -74,7 +74,7 @@ export default function BlogPage() {
             className="section-label-line reveal"
             style={{ justifyContent: "center" }}
           >
-            <span className="label-text">The Apheresis Report</span>
+            <span className="label-text">Reference Range</span>
           </div>
           <h1
             className="h-display reveal"

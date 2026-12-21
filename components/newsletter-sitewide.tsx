@@ -29,8 +29,8 @@ export function NewsletterSitewide() {
 
         {status === "success" ? (
           <p className="newsletter-message newsletter-message--success">
-            Your free chapter is downloading. You&rsquo;re now subscribed to the
-            Apheresis Report.
+            Your free chapter is downloading. You&rsquo;re now subscribed to
+            Reference Range.
           </p>
         ) : status === "already-subscribed" ? (
           <p className="newsletter-message newsletter-message--already">

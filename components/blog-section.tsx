@@ -29,7 +29,7 @@ export function BlogSection() {
         <div className="section-header">
           <div className="section-header-text">
             <div className="section-label-line reveal">
-              <span className="label-text">The Apheresis Report</span>
+              <span className="label-text">Reference Range</span>
             </div>
             <h2 className="h-lg reveal">
               Evidence-Based{" "}

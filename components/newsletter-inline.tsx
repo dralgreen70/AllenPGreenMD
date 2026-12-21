@@ -30,8 +30,8 @@ export function NewsletterInline({ slug, tags }: NewsletterInlineProps) {
         {status === "success" ? (
           <p className="newsletter-message newsletter-message--success">
             {magnet.path
-              ? "Your download is starting. You’re now subscribed to the Apheresis Report."
-              : "You’re subscribed to the Apheresis Report. Watch for the next issue."}
+              ? "Your download is starting. You’re now subscribed to Reference Range."
+              : "You’re subscribed to Reference Range. Watch for the next issue."}
           </p>
         ) : status === "already-subscribed" ? (
           <p className="newsletter-message newsletter-message--already">
