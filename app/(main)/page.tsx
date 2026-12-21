@@ -97,6 +97,24 @@ const PUBLICATIONS = [
   },
 ]
 
+// Same date format and no-image icon as the existing blog cards (components/blog-section.tsx).
+function formatPostDate(dateStr: string): string {
+  const d = new Date(dateStr + "T00:00:00")
+  return d
+    .toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+    .toUpperCase()
+}
+
+function PostIcon() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14.5 2v6a2 2 0 0 0 2 2h6" />
+      <path d="M16 18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8l6 6v8z" />
+      <path d="M9 13h6" /><path d="M9 17h3" />
+    </svg>
+  )
+}
+
 export default function Home() {
   const latest = getAllPosts().slice(0, 3)
 
@@ -285,11 +303,52 @@ export default function Home() {
           </Link>
         </div>
         <div className="v2-grid">
-          {latest.map((post) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="v2-card v2-card-post">
-              <span className="v2-card-title v2-card-title-post">{post.frontmatter.title}</span>
-              <span className="v2-card-meta">Read the post</span>
-            </Link>
+          {/* Card markup ported from components/blog-section.tsx; styled by the existing .blog-card CSS. */}
+          {latest.map((post, i) => (
+            <a
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              className={`blog-card reveal reveal-d${i + 1}`}
+            >
+              <div className="blog-card-img">
+                {post.frontmatter.image ? (
+                  <Image
+                    src={post.frontmatter.image}
+                    alt={post.frontmatter.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    style={{
+                      objectFit: "cover",
+                      objectPosition: post.frontmatter.imagePosition || "center 20%",
+                    }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      width: "100%",
+                      height: "100%",
+                      color: "var(--accent-light)",
+                    }}
+                  >
+                    <PostIcon />
+                  </div>
+                )}
+              </div>
+              <div className="blog-card-body">
+                <div className="blog-card-meta">
+                  <span className="blog-card-date">{formatPostDate(post.frontmatter.date)}</span>
+                  <span className="blog-card-readtime">{post.readTime} min read</span>
+                </div>
+                <h3>{post.frontmatter.title}</h3>
+                <p>{post.frontmatter.excerpt}</p>
+                <span className="blog-card-link">
+                  Read More <span className="arrow">&rarr;</span>
+                </span>
+              </div>
+            </a>
           ))}
         </div>
       </section>
