@@ -5,7 +5,6 @@ import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 import { V2Footer } from "@/components/v2/site-footer"
 import Script from "next/script"
 import { discoveryHref } from "@/lib/links"
-import { SHOW_CLINIC } from "@/lib/site-mode"
 
 export const metadata: Metadata = {
   title: "Research & Publications | Allen P. Green, M.D.",
@@ -302,27 +301,21 @@ export default function ResearchPage() {
                 Clinical research is the foundation of evidence-based practice.
                 Dr. Green has contributed to the literature on apheresis
                 optimization, novel treatment approaches in hematology, and
-                diagnostic validation
-                {SHOW_CLINIC ? (
-                  <>
-                    {" "}&mdash; work that directly informs the protocols used at{" "}
-                    <a
-                      href="https://www.globalapheresis.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        color: "var(--accent)",
-                        textDecoration: "underline",
-                        textUnderlineOffset: "3px",
-                      }}
-                    >
-                      Global Apheresis
-                    </a>{" "}
-                    today.
-                  </>
-                ) : (
-                  "."
-                )}
+                diagnostic validation &mdash; work that directly informs the
+                protocols used at{" "}
+                <a
+                  href="https://www.globalapheresis.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    color: "var(--accent)",
+                    textDecoration: "underline",
+                    textUnderlineOffset: "3px",
+                  }}
+                >
+                  Global Apheresis
+                </a>{" "}
+                today.
               </p>
             </div>
 
