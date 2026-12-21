@@ -255,8 +255,31 @@ export default function TpeAlzheimersPage() {
                     clearing its own toxic load. This is the insight behind the
                     &ldquo;peripheral sink hypothesis&rdquo;: by reducing
                     amyloid-&beta; levels in the blood, you create a
-                    concentration gradient that helps pull amyloid out of the
+                    concentration gradient that may help pull amyloid out of the
                     brain.
+                  </p>
+
+                  <p className="body-lg" style={{ marginTop: "1.25rem" }}>
+                    That was the idea AMBAR set out to test, and the spinal fluid
+                    results were only partly consistent with it. In moderate
+                    disease, amyloid and tau markers held steady in treated
+                    patients while they worsened on placebo. In mild disease,
+                    there was no clear pattern. Patients did better than the
+                    amyloid markers alone would explain, which suggests plasma
+                    exchange works through more than one pathway, likely
+                    including inflammation and oxidative stress. The full
+                    biomarker story is in{" "}
+                    <Link
+                      href="/blog/ambar-part-2-fda-comparison"
+                      style={{
+                        color: "var(--accent)",
+                        textDecoration: "underline",
+                        textUnderlineOffset: "3px",
+                      }}
+                    >
+                      AMBAR Part 2
+                    </Link>
+                    .
                   </p>
 
                   <p className="body-lg" style={{ marginTop: "1.25rem" }}>
