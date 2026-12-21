@@ -2,7 +2,7 @@
 title: "Full-Body MRI: The Opposite Problem From a Cancer Blood Test"
 metaTitle: "Full-Body MRI Screening: What the Data Says"
 ogTitle: "Full-Body MRI Screening: What the Data Says | Dr. Green"
-date: "2026-12-22"
+date: "2026-12-21"
 author: "Dr. Allen P. Green"
 excerpt: "A full-body MRI finds something in about one person in three. About one person in seventy-five turns out to have cancer. That ratio, and what happens to everyone in between, is the case against scanning healthy people."
 description: "Full-body MRI finds something in about a third of healthy people and cancer in about 1.4%. What the evidence shows and why the ratio is the problem."
