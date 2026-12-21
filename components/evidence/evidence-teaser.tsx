@@ -30,7 +30,9 @@ export function EvidenceTeaser() {
             <GradeBadge grade={entry.grade} size="lg" />
             <span className="v2-row-name">{entry.name}</span>
             <span className="v2-row-verdict">{entry.verdict}</span>
-            <EntryChips entry={entry} />
+            <span className="v2-row-chips">
+              <EntryChips entry={entry} />
+            </span>
           </Link>
         ))}
       </div>

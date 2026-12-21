@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { Fragment, useEffect, useState } from "react"
 import Link from "next/link"
 import {
   GRADE_ORDER,
@@ -25,13 +25,24 @@ function matches(entry: ScorecardEntry, filter: Filter) {
 }
 
 /**
- * The full scorecard, grouped by tier, with type filter pills. Each row is a
- * <details> keyed by the entry id, so /evidence#{id} lands on (and opens) it.
+ * The full scorecard, grouped by tier, with type filter pills.
+ *
+ * Every tier header and row sits in ONE CSS grid (rows are subgrids), so the
+ * name, verdict, chip and type columns line up on the same tracks across the
+ * whole page. Rows expand in place; /evidence#{id} lands on and opens a row.
  * `publishedSlugs` keeps a row from linking to a scheduled post before its date.
  */
 export function EvidenceIndex({ publishedSlugs }: { publishedSlugs: string[] }) {
   const [filter, setFilter] = useState<Filter>("all")
-  const [openId, setOpenId] = useState<string | null>(null)
+  const [open, setOpen] = useState<Set<string>>(new Set())
+
+  const toggle = (id: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
 
   // Open the row named in the URL hash, on load and on in-page hash changes.
   useEffect(() => {
@@ -39,7 +50,7 @@ export function EvidenceIndex({ publishedSlugs }: { publishedSlugs: string[] }) 
       const id = decodeURIComponent(window.location.hash.slice(1))
       if (!id || !scorecard.some((e) => e.id === id)) return
       setFilter("all")
-      setOpenId(id)
+      setOpen((prev) => new Set(prev).add(id))
       requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "center" }))
     }
     sync()
@@ -63,52 +74,72 @@ export function EvidenceIndex({ publishedSlugs }: { publishedSlugs: string[] }) 
         ))}
       </div>
 
-      {GRADE_ORDER.map((grade) => {
-        const rows = scorecard.filter((e) => e.grade === grade && matches(e, filter))
-        if (rows.length === 0) return null
-        const tier = GRADE_SCALE[grade]
-        return (
-          <section key={grade} className="ev-tier" aria-labelledby={`tier-${grade}`}>
-            <header className="ev-tier-header" style={{ background: tier.color }} id={`tier-${grade}`}>
-              <span className="ev-tier-letter">{grade}</span>
-              <span className="ev-tier-label">{tier.label}</span>
-              <span className="ev-tier-def">{tier.definition}</span>
-            </header>
-            <div className="ev-rows">
-              {rows.map((entry) => (
-                <details
-                  key={entry.id}
-                  id={entry.id}
-                  className="ev-row-details"
-                  open={openId === entry.id ? true : undefined}
-                >
-                  <summary className="ev-row">
-                    <span className="v2-row-name">{entry.name}</span>
-                    <span className="v2-row-verdict">{entry.verdict}</span>
-                    <EntryChips entry={entry} />
-                    <span className="ev-row-type">{entry.type}</span>
-                  </summary>
-                  <div className="ev-row-body">
-                    <RichText text={entry.rationale} />
-                    {entry.citation && <p className="ev-citation">{entry.citation}</p>}
-                    {entry.previousGrade && entry.changedOn && (
-                      <p className="ev-change">
-                        Moved from {entry.previousGrade} to {entry.grade} on {entry.changedOn}
-                        {entry.changeReason ? `. ${entry.changeReason}` : ""}
-                      </p>
-                    )}
-                    {entry.postSlug && publishedSlugs.includes(entry.postSlug) && (
-                      <p className="ev-postlink">
-                        <Link href={`/blog/${entry.postSlug}`}>Read the full write-up</Link>
-                      </p>
+      <div className="ev-grid">
+        {GRADE_ORDER.map((grade) => {
+          const rows = scorecard.filter((e) => e.grade === grade && matches(e, filter))
+          if (rows.length === 0) return null
+          const tier = GRADE_SCALE[grade]
+          return (
+            <Fragment key={grade}>
+              <h2 className="ev-tier-header" style={{ background: tier.color }} id={`tier-${grade}`}>
+                <span className="ev-tier-letter">{grade}</span>
+                <span className="ev-tier-label">{tier.label}</span>
+                <span className="ev-tier-def">{tier.definition}</span>
+              </h2>
+              {rows.map((entry, i) => {
+                const isOpen = open.has(entry.id)
+                const bodyId = `${entry.id}-detail`
+                return (
+                  <div
+                    key={entry.id}
+                    id={entry.id}
+                    className={`ev-entry${isOpen ? " is-open" : ""}${i === rows.length - 1 ? " is-last" : ""}`}
+                  >
+                    <div className="ev-row" onClick={() => toggle(entry.id)}>
+                      <span className="v2-row-name">
+                        <button
+                          type="button"
+                          className="ev-row-toggle"
+                          aria-expanded={isOpen}
+                          aria-controls={bodyId}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            toggle(entry.id)
+                          }}
+                        >
+                          {entry.name}
+                        </button>
+                      </span>
+                      <span className="v2-row-verdict">{entry.verdict}</span>
+                      <span className="v2-row-chips">
+                        <EntryChips entry={entry} />
+                      </span>
+                      <span className="ev-row-type">{entry.type}</span>
+                    </div>
+                    {isOpen && (
+                      <div className="ev-row-body" id={bodyId}>
+                        <RichText text={entry.rationale} />
+                        {entry.citation && <p className="ev-citation">{entry.citation}</p>}
+                        {entry.previousGrade && entry.changedOn && (
+                          <p className="ev-change">
+                            Moved from {entry.previousGrade} to {entry.grade} on {entry.changedOn}
+                            {entry.changeReason ? `. ${entry.changeReason}` : ""}
+                          </p>
+                        )}
+                        {entry.postSlug && publishedSlugs.includes(entry.postSlug) && (
+                          <p className="ev-postlink">
+                            <Link href={`/blog/${entry.postSlug}`}>Read the full write-up</Link>
+                          </p>
+                        )}
+                      </div>
                     )}
                   </div>
-                </details>
-              ))}
-            </div>
-          </section>
-        )
-      })}
+                )
+              })}
+            </Fragment>
+          )
+        })}
+      </div>
     </div>
   )
 }
