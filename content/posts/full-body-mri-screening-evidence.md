@@ -78,7 +78,7 @@ That is what a reasonable use of this technology looks like: a population whose 
 
 The two tests fail in opposite directions. Galleri's weakness is everything it never sees. Full-body MRI's weakness is everything it sees that does not matter.
 
-If I had to choose which error I would rather explain to a patient, I would take the missed finding over the unnecessary liver biopsy. A missed cancer is a terrible outcome, and a negative Galleri result does real harm if it talks someone out of a colonoscopy. But a patient who keeps up with standard screening loses very little when that test stays quiet. The person chasing an incidental finding loses money, time and sleep, and sometimes goes through a procedure they never needed. That happened because we went looking.
+If I had to choose which error I would rather explain to a patient, I would take the missed finding over the unnecessary liver biopsy. A missed cancer is a terrible outcome, but when Galleri misses one, a patient who keeps up with standard screening is no worse off than before the test. The same cannot be said for full-body MRI. The person chasing an incidental finding loses money, time and sleep, and sometimes goes through a procedure they never needed. That happened because we went looking.
 
 ## The History Rhymes
 
