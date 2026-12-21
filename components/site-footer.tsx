@@ -93,7 +93,7 @@ export function SiteFooter() {
                 <Link href="/research">Research</Link>
               </li>
               <li>
-                <Link href="/blog">Report</Link>
+                <Link href="/blog">Blog</Link>
               </li>
               <li>
                 <Link href="/book">The Book</Link>

@@ -116,6 +116,11 @@ export function EvidenceIndex({ publishedSlugs }: { publishedSlugs: string[] }) 
                         <EntryChips entry={entry} />
                       </span>
                       <span className="ev-row-type">{entry.type}</span>
+                      <span className="ev-row-chevron" aria-hidden="true">
+                        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M1 1.5l5 5 5-5" />
+                        </svg>
+                      </span>
                     </div>
                     {isOpen && (
                       <div className="ev-row-body" id={bodyId}>

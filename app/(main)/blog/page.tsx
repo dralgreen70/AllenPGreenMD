@@ -4,17 +4,20 @@ import Link from "next/link"
 import Script from "next/script"
 import type { Metadata } from "next"
 import { discoveryHref } from "@/lib/links"
+import { V2Header } from "@/components/v2/site-header"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
+import { V2Footer } from "@/components/v2/site-footer"
 
 const BLOG_TITLE = "Reference Range | Allen P. Green, MD"
 
 export const metadata: Metadata = {
   title: BLOG_TITLE,
   description:
-    "Clinical perspectives on therapeutic plasma exchange, longevity medicine, and the science of healthy aging from Allen P. Green, MD.",
+    "Evidence-checked writing on longevity medicine, plasma exchange, and the methods sections most headlines skip.",
   openGraph: {
     title: BLOG_TITLE,
     description:
-      "Clinical perspectives on therapeutic plasma exchange, longevity medicine, and the science of healthy aging from Allen P. Green, MD.",
+      "Evidence-checked writing on longevity medicine, plasma exchange, and the methods sections most headlines skip.",
     url: "https://allenpgreenmd.com/blog",
     siteName: "Allen P. Green, MD",
     images: [{ url: "https://allenpgreenmd.com/images/me-and-amicus.jpg", width: 1200, height: 630 }],
@@ -24,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: BLOG_TITLE,
     description:
-      "Clinical perspectives on therapeutic plasma exchange, longevity medicine, and the science of healthy aging from Allen P. Green, MD.",
+      "Evidence-checked writing on longevity medicine, plasma exchange, and the methods sections most headlines skip.",
     images: ["https://allenpgreenmd.com/images/me-and-amicus.jpg"],
   },
   alternates: {
@@ -61,11 +64,14 @@ export default function BlogPage() {
   const posts = getAllPosts()
 
   return (
-    <main className="journal-page">
+    <>
+    <V2Header active="blog" />
+    {/* v2-chrome swaps the sitewide navbar, newsletter and footer for the v2 shell (globals.css). */}
+    <main className="journal-page v2-chrome">
       <Script
         id="schema-breadcrumb"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allenpgreenmd.com"},{"@type":"ListItem","position":2,"name":"Report","item":"https://allenpgreenmd.com/blog"}]}) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allenpgreenmd.com"},{"@type":"ListItem","position":2,"name":"Reference Range","item":"https://allenpgreenmd.com/blog"}]}) }}
       />
       {/* ── 1. HERO ── */}
       <header className="tpe-hero" style={{ textAlign: "center" }}>
@@ -74,21 +80,20 @@ export default function BlogPage() {
             className="section-label-line reveal"
             style={{ justifyContent: "center" }}
           >
-            <span className="label-text">Reference Range</span>
+            <span className="label-text">Essays &amp; Analysis</span>
           </div>
           <h1
             className="h-display reveal"
             style={{ textAlign: "center", maxWidth: "900px", margin: "0 auto" }}
           >
-            <span className="serif-italic accent-text">Report</span>
+            Reference <span className="serif-italic accent-text">Range</span>
           </h1>
           <p
             className="tpe-hero-sub reveal"
             style={{ maxWidth: "720px", margin: "1.25rem auto 0" }}
           >
-            Clinical perspectives on therapeutic plasma exchange, longevity
-            medicine, and the science of healthy aging — from Dr. Allen P.
-            Green.
+            Evidence-checked writing on longevity medicine, plasma exchange,
+            and the methods sections most headlines skip.
           </p>
         </div>
       </header>
@@ -323,5 +328,8 @@ export default function BlogPage() {
         </div>
       </section>
     </main>
+    <V2NewsletterBand source="blog" />
+    <V2Footer />
+    </>
   )
 }

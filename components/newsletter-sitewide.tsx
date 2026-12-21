@@ -18,8 +18,8 @@ export function NewsletterSitewide() {
       <div className="newsletter-sitewide-inner">
         <div className="newsletter-inline-label">Newsletter</div>
         <h2 className="newsletter-sitewide-heading">
-          The Apheresis{" "}
-          <span style={{ fontStyle: "italic" }}>Report</span>
+          Reference{" "}
+          <span style={{ fontStyle: "italic" }}>Range</span>
         </h2>
         <p className="newsletter-sitewide-sub">
           Evidence-based insights on plasma exchange, longevity medicine, and

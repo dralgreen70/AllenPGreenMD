@@ -75,7 +75,7 @@ export const REFERENCE_BASELINE = [
   "Blood pressure control",
 ]
 
-const REVIEWED = "2026-12-19"
+const REVIEWED = "2026-12-20"
 
 export const scorecard: ScorecardEntry[] = [
   // ───────────────────────── A: Established ─────────────────────────

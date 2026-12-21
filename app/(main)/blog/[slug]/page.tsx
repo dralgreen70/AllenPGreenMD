@@ -5,6 +5,9 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Script from "next/script"
 import { NewsletterInline } from "@/components/newsletter-inline"
+import { V2Header } from "@/components/v2/site-header"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
+import { V2Footer } from "@/components/v2/site-footer"
 import { BookCallout } from "@/components/book-callout"
 import { affiliateHref, discoveryHref } from "@/lib/links"
 import { EvidenceCard } from "@/components/evidence/evidence-card"
@@ -183,7 +186,7 @@ export default async function BlogPostPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://allenpgreenmd.com" },
-      { "@type": "ListItem", position: 2, name: "Report", item: "https://allenpgreenmd.com/blog" },
+      { "@type": "ListItem", position: 2, name: "Reference Range", item: "https://allenpgreenmd.com/blog" },
       { "@type": "ListItem", position: 3, name: post.frontmatter.title, item: `https://allenpgreenmd.com/blog/${slug}` },
     ],
   }
@@ -281,7 +284,10 @@ export default async function BlogPostPage({
   } : null
 
   return (
-    <main className="post-page">
+    <>
+    <V2Header active="blog" />
+    {/* v2-chrome swaps the sitewide navbar, newsletter and footer for the v2 shell (globals.css). */}
+    <main className="post-page v2-chrome">
       <Script
         id={`schema-article-${slug}`}
         type="application/ld+json"
@@ -534,7 +540,7 @@ export default async function BlogPostPage({
       {relatedPosts.length > 0 && (
         <section className="post-related">
           <div className="post-related-inner">
-            <h3 className="post-related-heading">More from the Report</h3>
+            <h3 className="post-related-heading">More from Reference Range</h3>
             <div className="post-related-grid">
               {relatedPosts.map((rp) => (
                 <Link
@@ -557,15 +563,18 @@ export default async function BlogPostPage({
         </section>
       )}
 
-      {/* 6. Back to Report */}
+      {/* 6. Back to the blog index */}
       <div className="post-footer">
         <Link href="/blog" className="btn btn-outline">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M19 12H5" /><polyline points="12 19 5 12 12 5" />
           </svg>
-          Back to Report
+          Back to Reference Range
         </Link>
       </div>
     </main>
+    <V2NewsletterBand source={`post-${slug}`} />
+    <V2Footer />
+    </>
   )
 }
