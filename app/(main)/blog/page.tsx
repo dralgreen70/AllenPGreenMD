@@ -8,7 +8,7 @@ import { V2Header } from "@/components/v2/site-header"
 import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 import { V2Footer } from "@/components/v2/site-footer"
 
-const BLOG_TITLE = "Reference Range | Allen P. Green, MD"
+const BLOG_TITLE = "Reference Range: Longevity Evidence Checked"
 
 export const metadata: Metadata = {
   title: BLOG_TITLE,

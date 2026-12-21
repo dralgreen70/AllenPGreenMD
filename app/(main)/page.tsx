@@ -213,8 +213,8 @@ export default function Home() {
               label="Get Reference Range, free once or twice a month"
             />
             <p className="v2-form-note">
-              Grades change when the evidence changes. Subscribe and I will tell you which ones
-              moved and why. Join and read Chapter 14 of Old Blood, New Life free.
+              New essays, grade changes and what&apos;s worth knowing in longevity evidence. Join and
+              read Chapter 14 of Old Blood, New Life free.
             </p>
           </div>
           <p className="v2-hero-call">
@@ -412,8 +412,8 @@ export default function Home() {
           <div className="v2-band-news">
             <h2 className="v2-band-h2 v2-band-h2-lg">Reference Range</h2>
             <p className="v2-band-text v2-band-text-lg">
-              Grades change when the evidence changes. Subscribe and I will tell you which ones
-              moved and why, once or twice a month. Join and read Chapter 14 free.
+              New essays, grade changes and what&apos;s worth knowing in longevity evidence, once or
+              twice a month. Join and read Chapter 14 of Old Blood, New Life free.
             </p>
             <V2NewsletterForm source="home-band" tone="dark" />
           </div>
