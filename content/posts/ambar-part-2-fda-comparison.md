@@ -172,7 +172,7 @@ The following efficacy comparison draws on data presented at the ASFA 2024 confe
 <td class="post-ct-effect-green"><strong>52%</strong></td>
 <td class="post-ct-effect-green"><strong>66%</strong></td>
 <td class="post-ct-effect-green"><strong>71%</strong></td>
-<td class="post-ct-aria-good"><strong>0.6%</strong></td>
+<td class="post-ct-aria-good"><strong>1.2%</strong></td>
 </tr>
 </tbody>
 </table>
@@ -196,7 +196,7 @@ AMBAR was considerably smaller (322 patients) than the antibody trials (1,182-1,
 
 **3. Safety advantage**
 
-AMBAR's ARIA risk was essentially zero (0.6%, likely representing incidental findings unrelated to treatment), compared with 12.6%-40% for monoclonal antibodies.
+AMBAR reported ARIA in 3 of 242 treated patients (1.2%), compared with 12.6%-40% for monoclonal antibodies. None of the three had symptoms, and all were in the arms that also received IVIG. My opinion is that these were incidental findings unrelated to plasma exchange. ARIA also turns up in Alzheimer's patients who receive no active drug: in the donanemab trial, 2.1% of the placebo group developed ARIA-E.
 
 ARIA (Amyloid-Related Imaging Abnormalities) comes in two forms:
 

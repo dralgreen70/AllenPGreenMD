@@ -104,7 +104,7 @@ The Alzheimer's disease field offers a crucial lesson about the distinction betw
 <div class="post-callout-stat"><strong>71%</strong> less overall decline <span>(p=0.002)</span></div>
 <div class="post-callout-stat"><strong>Near stabilization</strong> in moderate-stage patients <span>(p&lt;0.0001)</span></div>
 </div>
-<div class="post-callout-note">Effect sizes larger than FDA-approved drugs (26–40%), with a 0.6% rate of brain swelling versus 12–40% with antibody therapies.</div>
+<div class="post-callout-note">Effect sizes larger than FDA-approved drugs (26–40%), with a 1.2% rate of ARIA, all asymptomatic, versus 12–40% with antibody therapies.</div>
 </div>
 
 Here's the critical finding: when researchers analyzed cerebrospinal fluid biomarkers, amyloid levels did not decrease significantly, and tau levels did not change as expected. The biomarkers suggested the treatment "shouldn't work." Yet patients undeniably improved. Activities of daily living were preserved. Cognition declined more slowly. Family members reported better quality of life.

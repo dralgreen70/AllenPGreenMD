@@ -81,7 +81,7 @@ const comparisonData = [
     administration:
       "In-clinic procedure, 2\u20134 hours per session. Protocol: 6 weekly sessions followed by monthly maintenance",
     ariaRisk:
-      "No ARIA risk. Most common side effects are mild (tingling from citrate, temporary fatigue)",
+      "No symptomatic ARIA in AMBAR. Asymptomatic imaging findings in 1.2% of treated patients (see the note below). Most common side effects are mild (tingling from citrate, temporary fatigue)",
     stage: "Mild to moderate Alzheimer\u2019s disease",
   },
   {
@@ -555,6 +555,16 @@ export default function TpeAlzheimersPage() {
 
             {/* Contextual note below table */}
             <div className="alz-table-note reveal">
+              <p className="body-md" style={{ marginBottom: "1.25rem" }}>
+                <strong>A note on ARIA.</strong> In AMBAR, 3 of 242 treated
+                patients (1.2%) had ARIA on imaging. None of them had symptoms,
+                and all three were in the arms that also received IVIG. In
+                Dr. Green&apos;s opinion, these were incidental findings
+                unrelated to plasma exchange. ARIA also turns up in
+                Alzheimer&apos;s patients who receive no active drug: in the
+                donanemab trial, 2.1% of the placebo group developed ARIA-E, the
+                swelling form.
+              </p>
               <p className="body-md">
                 TPE and the anti-amyloid antibodies (lecanemab, donanemab) take
                 fundamentally different approaches to the same problem. The
