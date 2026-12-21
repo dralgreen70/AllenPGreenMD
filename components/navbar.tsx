@@ -1,16 +1,22 @@
 "use client"
 
-import { useState, useEffect, useCallback, useRef } from "react"
+import { useState, useEffect, useCallback } from "react"
 import Link from "next/link"
-import { discoveryHref } from "@/lib/links"
+
+// Seven flat links, matching components/v2/site-header.tsx. Pages dropped from the
+// nav (indication pages, series pages, /providers, /media-kit) keep their URLs.
+const NAV_LINKS = [
+  { href: "/evidence", label: "Evidence Scorecard" },
+  { href: "/tpe", label: "Plasma Exchange" },
+  { href: "/blog", label: "Blog" },
+  { href: "/research", label: "Research" },
+  { href: "/book", label: "The Book" },
+  { href: "/about", label: "About" },
+]
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [dropdownOpen, setDropdownOpen] = useState(false)
-  const [researchDropdownOpen, setResearchDropdownOpen] = useState(false)
-  const [journalDropdownOpen, setJournalDropdownOpen] = useState(false)
-  const navLinksRef = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -27,41 +33,8 @@ export function Navbar() {
 
   const closeNav = useCallback(() => {
     setMenuOpen(false)
-    setDropdownOpen(false)
-    setResearchDropdownOpen(false)
-    setJournalDropdownOpen(false)
     document.body.style.overflow = ""
   }, [])
-
-  const forceRepaint = useCallback(() => {
-    if (navLinksRef.current) {
-      void navLinksRef.current.offsetHeight
-    }
-  }, [])
-
-  const toggleDropdown = useCallback((e: React.MouseEvent) => {
-    if (window.innerWidth <= 768) {
-      e.preventDefault()
-      setDropdownOpen((prev) => !prev)
-      requestAnimationFrame(forceRepaint)
-    }
-  }, [forceRepaint])
-
-  const toggleResearchDropdown = useCallback((e: React.MouseEvent) => {
-    if (window.innerWidth <= 768) {
-      e.preventDefault()
-      setResearchDropdownOpen((prev) => !prev)
-      requestAnimationFrame(forceRepaint)
-    }
-  }, [forceRepaint])
-
-  const toggleJournalDropdown = useCallback((e: React.MouseEvent) => {
-    if (window.innerWidth <= 768) {
-      e.preventDefault()
-      setJournalDropdownOpen((prev) => !prev)
-      requestAnimationFrame(forceRepaint)
-    }
-  }, [forceRepaint])
 
   return (
     <>
@@ -76,99 +49,18 @@ export function Navbar() {
             Allen P. <span>Green</span>, MD
           </span>
         </Link>
-        <ul ref={navLinksRef} className={`nav-links${menuOpen ? " open" : ""}`}>
+        <ul className={`nav-links${menuOpen ? " open" : ""}`}>
+          {NAV_LINKS.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} onClick={closeNav}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
           <li>
-            <Link href="/about" onClick={closeNav}>
-              Dr. Green
+            <Link href="/contact" className="nav-cta-btn" onClick={closeNav}>
+              Work With Me
             </Link>
-          </li>
-          <li>
-            <Link href="/tpe" onClick={closeNav}>
-              What is TPE?
-            </Link>
-          </li>
-          <li className={`nav-dropdown${dropdownOpen ? " open" : ""}`}>
-            <button type="button" className="nav-dropdown-trigger" aria-haspopup="true" onClick={toggleDropdown}>
-              Applications
-              <svg className="nav-dropdown-arrow" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M1 1l4 4 4-4" />
-              </svg>
-            </button>
-            <div className="nav-dropdown-menu">
-              <Link href="/tpe-alzheimers" onClick={closeNav}>
-                Alzheimer&apos;s &amp; Cognitive Decline
-              </Link>
-              <Link href="/tpe-longevity" onClick={closeNav}>
-                Longevity &amp; Biological Age
-              </Link>
-              <Link href="/tpe-autoimmune" onClick={closeNav}>
-                Autoimmune Conditions
-              </Link>
-              <Link href="/tpe-detox" onClick={closeNav}>
-                Detoxification &amp; Environmental Toxins
-              </Link>
-            </div>
-          </li>
-          <li className={`nav-dropdown${researchDropdownOpen ? " open" : ""}`}>
-            <button type="button" className="nav-dropdown-trigger" aria-haspopup="true" onClick={toggleResearchDropdown}>
-              Research
-              <svg className="nav-dropdown-arrow" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M1 1l4 4 4-4" />
-              </svg>
-            </button>
-            <div className="nav-dropdown-menu">
-              <Link href="/research" onClick={closeNav}>
-                My Publications
-              </Link>
-              <Link href="/research/tpe-evidence" onClick={closeNav}>
-                The Science of TPE
-              </Link>
-            </div>
-          </li>
-          <li className={`nav-dropdown${journalDropdownOpen ? " open" : ""}`}>
-            <button type="button" className="nav-dropdown-trigger" aria-haspopup="true" onClick={toggleJournalDropdown}>
-              Report
-              <svg className="nav-dropdown-arrow" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M1 1l4 4 4-4" />
-              </svg>
-            </button>
-            <div className="nav-dropdown-menu">
-              <Link href="/blog" onClick={closeNav}>
-                All Posts
-              </Link>
-              <Link href="/ambar-series" onClick={closeNav}>
-                The AMBAR Series
-              </Link>
-              <Link href="/pfas-series" onClick={closeNav}>
-                The PFAS Series
-              </Link>
-            </div>
-          </li>
-          <li>
-            <Link href="/contact" onClick={closeNav}>
-              Contact
-            </Link>
-          </li>
-          <li>
-            <Link href="/book" onClick={closeNav}>
-              The Book
-            </Link>
-          </li>
-          <li>
-            <Link href="/providers" onClick={closeNav}>
-              For Providers
-            </Link>
-          </li>
-          <li>
-            <a
-              href={discoveryHref("navbar")}
-              target="_blank"
-              rel="noopener"
-              className="nav-cta-btn"
-              onClick={closeNav}
-            >
-              Discovery Call
-            </a>
           </li>
         </ul>
         <button

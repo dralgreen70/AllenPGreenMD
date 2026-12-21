@@ -5,6 +5,7 @@ import Link from "next/link"
 import {
   GRADE_ORDER,
   GRADE_SCALE,
+  isPlasmaExchangeEntry,
   scorecard,
   type ScorecardEntry,
 } from "@/content/evidence/scorecard"
@@ -126,9 +127,21 @@ export function EvidenceIndex({ publishedSlugs }: { publishedSlugs: string[] }) 
                             {entry.changeReason ? `. ${entry.changeReason}` : ""}
                           </p>
                         )}
+                        {entry.pageHref && (
+                          <p className="ev-postlink">
+                            <Link href={entry.pageHref}>Read the full write-up</Link>
+                          </p>
+                        )}
                         {entry.postSlug && publishedSlugs.includes(entry.postSlug) && (
                           <p className="ev-postlink">
-                            <Link href={`/blog/${entry.postSlug}`}>Read the full write-up</Link>
+                            <Link href={`/blog/${entry.postSlug}`}>
+                              {entry.pageHref ? "Read the blog post" : "Read the full write-up"}
+                            </Link>
+                          </p>
+                        )}
+                        {isPlasmaExchangeEntry(entry) && (
+                          <p className="ev-postlink">
+                            <Link href="/tpe">How the procedure works</Link>
                           </p>
                         )}
                       </div>

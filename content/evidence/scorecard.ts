@@ -24,6 +24,10 @@ export interface ScorecardEntry {
   guidelineChip?: string // e.g. 'ASFA I', 'ACC/AHA: Class I'
   harm?: boolean // renders the "Harm to weigh" chip
   postSlug?: string // existing blog post
+  // An existing site route, for entries whose write-up is a page rather than a blog
+  // post. Independent of postSlug: an entry may carry both, and postSlug still drives
+  // the evidence card on that blog post.
+  pageHref?: string
   featured?: boolean // appears in the homepage teaser
   lastReviewed: string // ISO date
   previousGrade?: Grade // set when a grade changes
@@ -79,6 +83,7 @@ export const scorecard: ScorecardEntry[] = [
     id: "plasma-exchange-asfa-category-i",
     name: "Plasma exchange for TTP, Guillain-Barré and myasthenic crisis",
     grade: "A",
+    pageHref: "/tpe-autoimmune",
     type: "Therapy",
     verdict: "Standard of care; decades of trial evidence behind it",
     rationale:
@@ -170,6 +175,7 @@ export const scorecard: ScorecardEntry[] = [
     id: "plasma-exchange-alzheimers",
     name: "Plasma exchange for Alzheimer's",
     grade: "B",
+    pageHref: "/tpe-alzheimers",
     type: "Therapy",
     verdict: "Meaningful functional signal in one trial; cognitive co-primary missed",
     rationale:
@@ -251,6 +257,7 @@ export const scorecard: ScorecardEntry[] = [
     id: "plasma-exchange-longevity",
     name: "Plasma exchange for longevity",
     grade: "C",
+    pageHref: "/tpe-longevity",
     type: "Therapy",
     verdict: "Strong animal data; human outcome evidence still thin",
     rationale:
@@ -266,6 +273,7 @@ export const scorecard: ScorecardEntry[] = [
     id: "plasma-exchange-microplastics",
     name: "Plasma exchange for microplastic burden",
     grade: "C",
+    pageHref: "/tpe-detox",
     type: "Therapy",
     verdict: "Lowers high burdens; tubing leaches at low ones, benefit unproven",
     rationale:

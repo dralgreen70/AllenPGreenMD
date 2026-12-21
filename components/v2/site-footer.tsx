@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { discoveryHref } from "@/lib/links"
 
 /** Footer for the redesigned pages. Address and phone moved here from the old Clinical practice block. */
@@ -10,7 +11,9 @@ export function V2Footer() {
           <a href="tel:+14154486839">(415) 448-6839</a> ·{" "}
           <a href={discoveryHref("v2-footer")} target="_blank" rel="noopener">
             Book a Discovery Call
-          </a>
+          </a>{" "}
+          · <Link href="/providers">For Providers</Link> ·{" "}
+          <Link href="/media-kit">Press Kit</Link>
         </span>
         <span className="v2-footer-social">
           <a href="https://x.com/AllenPGreenMD" target="_blank" rel="noopener">X</a>
