@@ -459,11 +459,11 @@ export const scorecard: ScorecardEntry[] = [
     name: "Whole-body MRI screening",
     grade: "D",
     type: "Test",
-    verdict: "A finding in one in three; cancer in one in seventy-five",
+    verdict: "Up to one in three need follow-up; one in seventy-five has cancer",
     rationale:
-      "A pooled review of more than 6,000 screening whole-body MRI examinations in asymptomatic people found 17,961 abnormal findings. Of those, 91% were benign, 9% required further investigation, and the histologically confirmed cancer rate was 1.1%. A 2026 meta-analysis of 4,463 screened participants put confirmed malignancy at 1.4%. So you have about a one in three chance of leaving with something to worry about, roughly a one in seventy-five chance it is cancer, and no evidence the exercise extends your life. The ACR position is that there is not sufficient evidence to justify recommending total body screening in people without symptoms, risk factors or relevant family history.",
+      "Most people who get this scan have something abnormal on it, and most of what turns up is harmless: in a 2020 review of 6,214 scans, 91% of findings were benign. Between 15% and 32% of people, depending on the study, have something that may need more workup, and about 1.4% have cancer. In a 2026 meta-analysis of 18,043 people, roughly one in five of those with an actionable finding that was not cancer went on to a procedure. No study has shown that the scan extends life. The ACR sees too little evidence to recommend it for people without symptoms, risk factors or relevant family history.",
     citation:
-      "Kwee RM, Kwee TC. Whole-body MRI for preventive health screening: a systematic review of the literature. J Magn Reson Imaging. 2019;50(5):1489-1503. · Zugni F, et al. Whole-body magnetic resonance imaging (WB-MRI) for cancer screening in asymptomatic subjects of the general population. Cancer Imaging. 2020;20(1):34. · The diagnostic yield of whole-body MRI as a multi-disease screening modality. J Gen Intern Med. 2026. doi:10.1007/s11606-026-10802-y. · American College of Radiology. Statement on screening total body MRI. April 2023.",
+      "Kwee RM, Kwee TC. Whole-body MRI for preventive health screening: a systematic review of the literature. J Magn Reson Imaging. 2019;50(5):1489-1503. · Zugni F, et al. Whole-body magnetic resonance imaging (WB-MRI) for cancer screening in asymptomatic subjects of the general population. Cancer Imaging. 2020;20(1):34. · Ahsan MD, et al. The diagnostic yield of whole-body MRI as a multi-disease screening modality. J Gen Intern Med. 2026. doi:10.1007/s11606-026-10802-y. · American College of Radiology. Statement on screening total body MRI. April 2023.",
     guidelineChip: "ACR: insufficient evidence",
     harm: true,
     postSlug: "full-body-mri-screening-evidence",

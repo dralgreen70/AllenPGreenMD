@@ -67,7 +67,8 @@ export default function MethodologyPage() {
           </p>
           <p>
             That distinction does most of the work here. It is why a blood test that finds real
-            cancers can sit at C, and why a scan that finds something in one person out of three sits
+            cancers can sit at C, and why a scan that can send one
+            person in three for more workup sits
             at D.
           </p>
 
