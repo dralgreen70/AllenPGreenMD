@@ -12,7 +12,7 @@ const conditions: Array<{
 }> = [
   {
     title: "Alzheimer\u2019s & Cognitive Decline",
-    desc: "The AMBAR trial showed TPE slowed cognitive decline by 52\u201371% \u2014 with zero risk of ARIA.",
+    desc: "The AMBAR trial showed TPE slowed cognitive decline by 52\u201371% \u2014 with no symptomatic ARIA.",
     href: "/tpe-alzheimers",
     delay: "reveal-d1",
     Icon: Brain,

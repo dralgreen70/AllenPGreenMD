@@ -15,7 +15,7 @@ pillar: "alzheimers"
 
 In [AMBAR Part 1](/blog/ambar-study-part-1), we explored how the AMBAR trial achieved effect sizes of 52–71% in slowing Alzheimer's progression, strongest in moderate-stage patients, with some mild-stage patients showing actual improvement on certain measures. Benefits emerged gradually over 6–9 months and continued diverging through month 14.
 
-In [AMBAR Part 2](/blog/ambar-part-2-fda-comparison), we examined the mechanistic evidence and independent validation. CSF biomarker patterns didn't fit a simple amyloid-removal hypothesis, suggesting multi-factorial mechanisms at work. A 2025 Argentina real-world study confirmed 45–88% reduction in decline across different measures. And when compared head-to-head with FDA-approved monoclonal antibodies, AMBAR showed larger effect sizes (52–71% vs. 26–40%) with a superior safety profile (0.6% vs. 12–40% ARIA risk).
+In [AMBAR Part 2](/blog/ambar-part-2-fda-comparison), we examined the mechanistic evidence and independent validation. CSF biomarker patterns didn't fit a simple amyloid-removal hypothesis, suggesting multi-factorial mechanisms at work. A 2025 Argentina real-world study confirmed 45–88% reduction in decline across different measures. And when compared head-to-head with FDA-approved monoclonal antibodies, AMBAR showed larger effect sizes (52–71% vs. 26–40%) with a superior safety profile (1.2% ARIA, all asymptomatic, vs. 12–40%).
 
 Now in Part 3, we explore the most surprising discovery from AMBAR and what it means for the future of Alzheimer's treatment.
 
@@ -126,10 +126,10 @@ The AMBAR study demonstrated that plasma exchange with albumin replacement can s
 <div class="post-callout-stat"><strong>66%</strong> less cognitive decline <span>(p=0.06)</span></div>
 <div class="post-callout-stat"><strong>71%</strong> less decline on CDR-Sum of Boxes <span>(p=0.002)</span></div>
 <div class="post-callout-stat"><strong>Near stabilization</strong> on clinical global impression <span>(p&lt;0.0001)</span></div>
-<div class="post-callout-stat"><strong>~90%</strong> of procedures uneventful — zero ARIA risk</div>
+<div class="post-callout-stat"><strong>~90%</strong> of procedures uneventful, with no symptomatic ARIA</div>
 <div class="post-callout-stat"><strong>Independent validation</strong> in Argentina: 45–88% less decline</div>
 </div>
-<div class="post-callout-note">Effect sizes of 52–71% exceed FDA-approved monoclonal antibodies (26–40%) with a superior safety profile: 0.6% brain swelling risk vs. 12–40% with antibody therapies.</div>
+<div class="post-callout-note">Effect sizes of 52–71% exceed FDA-approved monoclonal antibodies (26–40%) with a superior safety profile: 1.2% ARIA, all asymptomatic, vs. 12–40% with antibody therapies.</div>
 </div>
 
 ### Looking Ahead
