@@ -1330,14 +1330,10 @@ body:has(.v2-page) .newsletter-sitewide { display: none !important; }
 
 /* Cards */
 .v2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.v2-grid-tight { gap: 16px; }
 .v2-card { display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--text); }
 a.v2-card:hover { border-color: var(--accent); }
-.v2-card-pub { gap: 8px; padding: 24px 28px; }
 .v2-card-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 30px; line-height: 1.25; font-weight: 400; }
-.v2-card-title-pub { font-size: 25px; line-height: 1.35; }
 .v2-card-sub { font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
-.v2-card-meta { font-size: 14px; color: var(--text-secondary); }
 
 /* Book + newsletter band */
 .v2-band { background: var(--navy); color: white; margin-top: 32px; }

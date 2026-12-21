@@ -5,6 +5,7 @@ import Script from "next/script"
 import { getAllPosts } from "@/lib/blog"
 import { BOOK, BOOK_COVER } from "@/lib/book"
 import { discoveryHref } from "@/lib/links"
+import { FEATURED_PUBLICATIONS } from "@/content/publications"
 import { BookBuyLink } from "@/components/book-buy-link"
 import { EvidenceTeaser } from "@/components/evidence/evidence-teaser"
 import { V2Header } from "@/components/v2/site-header"
@@ -74,26 +75,6 @@ const START_HERE: { kicker: string; title: string; sub: string; href?: string }[
     kicker: "Lab medicine",
     title: "Two clocks, one blood draw: a pathologist's audit of biological age tests",
     sub: "What these tests can tell you, and why they disagree.",
-  },
-]
-
-const PUBLICATIONS = [
-  {
-    title:
-      "Therapeutic Apheresis in Transition: New Indications and the Emergence of Precision Apheresis",
-    meta: "Transfusion and Apheresis Science, 2026 · Editorial",
-    href: "https://www.trasci.com/article/S1473-0502(26)00112-6/abstract",
-  },
-  {
-    title:
-      "Technological Advances in Selective Plasma Adsorption: The MTx.100 Column and the Emergence of Subtractive Precision Medicine",
-    meta: "Transfusion and Apheresis Science, 2026 · Review",
-    href: "https://www.trasci.com/article/S1473-0502(26)00116-3/abstract",
-  },
-  {
-    title: "Tailoring Caplacizumab Administration Using ADAMTS13 Activity for Immune-Mediated TTP",
-    meta: "Blood Vessels, Thrombosis & Hemostasis, 2024",
-    href: "https://doi.org/10.1016/j.bvth.2024.100010",
   },
 ]
 
@@ -361,18 +342,44 @@ export default function Home() {
             All 8 publications
           </Link>
         </div>
-        <div className="v2-grid v2-grid-tight">
-          {PUBLICATIONS.map((p) => (
-            <a
-              key={p.title}
-              href={p.href}
-              target="_blank"
-              rel="noopener"
-              className="v2-card v2-card-pub"
-            >
-              <span className="v2-card-title v2-card-title-pub">{p.title}</span>
-              <span className="v2-card-meta">{p.meta}</span>
-            </a>
+        {/* Card markup ported from components/research-preview.tsx; styled by the existing .pub-card CSS. */}
+        <div className="pub-cards-grid">
+          {FEATURED_PUBLICATIONS.map((p, i) => (
+            <div key={p.link} className={`pub-card reveal reveal-d${i + 1}`}>
+              <div className="pub-card-header">
+                <span className="pub-card-type">{p.type}</span>
+                <span className="pub-card-year">{p.year}</span>
+              </div>
+              <div className="pub-card-body">
+                <h3 className="pub-card-title">{p.title}</h3>
+                <p className="pub-card-authors">{p.authors}</p>
+                <p className="pub-card-journal">{p.journal}</p>
+                <p className="pub-card-desc">{p.desc}</p>
+                {p.link !== "#" && (
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pub-card-link"
+                  >
+                    View Paper
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M7 17L17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+            </div>
           ))}
         </div>
       </section>
