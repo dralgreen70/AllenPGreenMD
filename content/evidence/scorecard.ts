@@ -119,8 +119,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Testosterone replacement for diagnosed hypogonadism",
     grade: "A",
     type: "Therapy",
-    // DRAFT verdict: the source rationale says this line names the TRAVERSE trade-offs. Needs review.
-    verdict: "Real symptom benefit; heart risk neutral, with clot and rhythm trade-offs",
+    verdict: "Symptom benefit is real; MACE safety settled, clot and AFib trade-offs",
     rationale:
       "Symptom relief is a health outcome, and for men with biochemically confirmed hypogonadism the randomized evidence for it is strong across sexual function, mood, bone density and lean mass. TRAVERSE settled the cardiovascular question that hung over the field for a decade, finding non-inferiority for major adverse cardiac events in more than 5,000 men. The same trial found higher rates of pulmonary embolism, atrial fibrillation and acute kidney injury, which is why the verdict line names those trade-offs rather than claiming a clean safety profile. The grade applies to diagnosed deficiency only; for men with normal levels, see the C row.",
     citation:
@@ -172,7 +171,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Plasma exchange for Alzheimer's",
     grade: "B",
     type: "Therapy",
-    verdict: "Larger effect sizes than approved drugs, in one unreplicated trial",
+    verdict: "Meaningful functional signal in one trial; cognitive co-primary missed",
     rationale:
       "AMBAR randomized 347 patients with mild to moderate Alzheimer's across 41 sites in the United States and Spain, 322 of whom received treatment, three to one against sham apheresis. It met its functional co-primary, ADCS-ADL at P = .03, and missed its cognitive one, ADAS-Cog at P = .06, with the effect driven almost entirely by the moderate-disease group. ASFA places it at Category III, Grade 2A: the role is not established, but the evidence quality is rated A, which is unusual in a category where most entries carry 2C. A smaller non-randomized Argentine study points the same direction. One trial that split its co-primaries, with high-quality evidence and no independent replication, is what a B looks like.",
     citation:
@@ -200,8 +199,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Apolipoprotein B testing",
     grade: "B",
     type: "Test",
-    // DRAFT verdict: not in the source documents. Needs review.
-    verdict: "Counts the particles that cause plaque; no trial of ApoB-guided care",
+    verdict: "Measures the causal particle; better risk marker than LDL alone",
     rationale:
       "ApoB counts atherogenic particles directly instead of estimating the cholesterol they carry, which matters most in exactly the people standard lipid panels mislead: metabolic syndrome, high triglycerides, or a well-controlled LDL-C with residual risk. Where ApoB and LDL-C disagree, ApoB is the better predictor of events. Acting on an elevated result means intensifying lipid-lowering therapy, and that has outcome evidence. What is missing is a trial randomizing patients to ApoB-guided against LDL-guided care, which is the same gap holding Lp(a) and CAC at B.",
     citation:
@@ -214,7 +212,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Coronary artery calcium scoring",
     grade: "B",
     type: "Test",
-    verdict: "Reclassifies risk well; no trial shows acting on it helps",
+    verdict: "Strongest risk reclassifier for the statin decision; no management trial",
     rationale:
       "CAC reclassifies cardiovascular risk more powerfully than any other test available. The 2026 ACC/AHA dyslipidemia guideline recommends selective use in men over 40 and women over 45 at borderline or intermediate risk, and ties the score directly to treatment: any calcium supports an LDL-C goal under 100 mg/dL, with lower targets as the score rises. It sits at B rather than A because no randomized trial has shown that CAC-guided care lowers events.\n\n**The harm flag is about the zero score.** Calcium is the end state of plaque, not its beginning, so a 45-year-old with substantial non-calcified plaque and a very high ApoB can score zero. The guideline guards against this by excluding diabetes, premature family history and smoking from the withhold-statin pathway. The people quoting their zero score online to dismiss an LDL of 250 are not following the guideline.",
     citation:
@@ -269,7 +267,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Plasma exchange for microplastic burden",
     grade: "C",
     type: "Therapy",
-    verdict: "Measurably lowers circulating particles; human benefit unproven",
+    verdict: "Lowers high burdens; tubing leaches at low ones, benefit unproven",
     rationale:
       "Weinstein and colleagues measured circulating microplastics before and after 174 single-plasma-volume exchanges in 114 patients and found net removal, but only above a starting burden of about 30 particles per 100 µL. Below that, particles were added to the circulation, leaching from the saline bags and apheresis tubing. That is a real finding and it is the opposite of the marketing. Whether lowering circulating microplastics changes any health outcome has not been studied at all. Seven of the paper's authors are associated with Circulate Health, which is worth knowing when reading it.",
     citation:
@@ -333,8 +331,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Testosterone for men with normal levels",
     grade: "C",
     type: "Therapy",
-    // DRAFT verdict: the mockup line ("No deficit to correct") predates the move from D to C. Needs review.
-    verdict: "Real gains in lean mass and strength; no hard outcome data, real trade-offs",
+    verdict: "Improves lean mass and quality of life; suppresses fertility, raises hematocrit",
     rationale:
       "Population reference ranges are crude, and a symptomatic man in the low-normal range is a different clinical picture from someone chasing supraphysiologic levels. Randomized dose-response work shows real gains in lean mass, strength and quality of life in eugonadal men, so the premise holds and the data is not negative. It stays below B because no hard outcome benefit has been shown in this group and the trade-offs are material: suppression of the hypothalamic-pituitary-gonadal axis, impaired fertility, erythrocytosis, and a commitment to lifelong management. **What would move it:** controlled long-term outcome data in eugonadal men showing net benefit that outweighs the endocrine and hematologic costs.",
     citation:
@@ -372,8 +369,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Senolytics (dasatinib + quercetin, fisetin)",
     grade: "C",
     type: "Therapy",
-    // DRAFT verdict: not in the source documents. Needs review.
-    verdict: "Compelling in mice; human trials small, and dasatinib has real toxicity",
+    verdict: "Striking animal data; human trials small and surrogate-only",
     rationale:
       "Clearing senescent cells improves function and extends lifespan in mice, and the mechanism is one of the more compelling in aging biology. Human trials so far are small, short, and report surrogate endpoints such as senescent cell burden and physical function in specific disease populations. The harm flag is not decoration: dasatinib is a BCR-ABL tyrosine kinase inhibitor, and cytopenias, pleural effusions and bleeding risk are its known toxicities. People are taking a leukemia drug off-label for aging on the strength of mouse data.",
     citation:
@@ -386,8 +382,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "CGM in people without diabetes",
     grade: "C",
     type: "Test",
-    // DRAFT verdict: not in the source documents. Needs review.
-    verdict: "Measures real physiology; acting on it has not been shown to help",
+    verdict: "Tracks real glucose spikes; no evidence acting on them helps",
     rationale:
       "A continuous glucose monitor measures something real and does it well. Glucose variability and postprandial excursions are genuine physiology, and they differ meaningfully between people eating the same meal. What has not been shown is that acting on those readings improves any outcome in people without diabetes. The surrogate moves; nothing downstream of it has been demonstrated. **What would move it:** a trial randomizing non-diabetic adults to CGM-guided behaviour change against usual care, with a clinical endpoint.",
     citation:
@@ -423,7 +418,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Cold exposure",
     grade: "C",
     type: "Practice",
-    verdict: "Real physiology; no outcome data at any horizon",
+    verdict: "Real acute physiology; no longevity data, and blunts hypertrophy post-lifting",
     rationale:
       "The acute physiology is real: catecholamine release, brown adipose activation, measurable mood and alertness effects. None of it has been connected to a longevity or health outcome at any horizon. One thing has been shown repeatedly, and it cuts against a claim the recovery industry makes constantly: cold water immersion immediately after resistance training blunts hypertrophy and strength adaptation. If you are lifting to preserve muscle as you age, an ice bath afterwards works against the thing you are training for.",
     citation:
@@ -437,7 +432,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Whole-body MRI screening",
     grade: "D",
     type: "Test",
-    verdict: "Finds something in a third; almost none of it matters",
+    verdict: "A finding in one in three; cancer in one in seventy-five",
     rationale:
       "A pooled review of more than 6,000 screening whole-body MRI examinations in asymptomatic people found 17,961 abnormal findings. Of those, 91% were benign, 9% required further investigation, and the histologically confirmed cancer rate was 1.1%. A 2026 meta-analysis of 4,463 screened participants put confirmed malignancy at 1.4%. So you have about a one in three chance of leaving with something to worry about, roughly a one in seventy-five chance it is cancer, and no evidence the exercise extends your life. The ACR position is that there is not sufficient evidence to justify recommending total body screening in people without symptoms, risk factors or relevant family history.",
     guidelineChip: "ACR: insufficient evidence",
@@ -462,8 +457,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Metformin for longevity in healthy adults",
     grade: "D",
     type: "Therapy",
-    // DRAFT verdict: not in the source documents. Needs review.
-    verdict: "No mortality benefit over 21 years; blunts gains from strength training",
+    verdict: "Failed the ITP mouse lifespan test and 21-year human mortality; blunts exercise gains",
     rationale:
       "Metformin is well supported for type 2 diabetes and does delay progression in high-risk prediabetes. The off-label healthy-aging claim is what earns this grade, and it has failed on three fronts. The NIA Interventions Testing Program, the one program designed to test lifespan properly, did not find a lifespan extension with metformin alone in genetically heterogeneous mice. The Diabetes Prevention Program Outcomes Study followed participants for 21 years and found no mortality benefit. And metformin has been shown to blunt the hypertrophy and strength adaptation gained from resistance training in older adults, which works directly against the thing most people taking it for longevity are also trying to do.",
     citation:
@@ -476,7 +470,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Oral NAD+ precursors (NMN, NR)",
     grade: "D",
     type: "Therapy",
-    verdict: "Raises a blood level; no human outcome has followed",
+    verdict: "NAD+ rises; the endpoints that were tested came back null",
     rationale:
       "NAD+ precursors do what they claim at the level of the surrogate: oral nicotinamide riboside and nicotinamide mononucleotide reliably raise blood NAD+. The clinical endpoints are where it falls apart. Multiple randomized trials of NR found no effect on insulin sensitivity, energy expenditure or exercise capacity, and a pooled analysis of NMN and NR found a negligible effect on skeletal muscle mass and function. No human trial has tested a lifespan or aging outcome at any dose. The mechanism is demonstrated and the benefit is not, which is the distinction this grade is for.",
     citation:
@@ -488,7 +482,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "EBOO as blood filtration or detox",
     grade: "D",
     type: "Therapy",
-    verdict: "Marketed as filtration; it removes almost nothing",
+    verdict: "Sold as filtration; the device exchanges gas, it cannot filter",
     rationale:
       "EBOO is marketed as filtering the blood. The circuit is a gas exchanger: it oxygenates and ozonates, it does not remove solutes, and there is no filtering mechanism doing what the marketing describes. No controlled human trial supports the clinical claims made for it. Ozone itself is classified under 21 CFR 801.415 as a toxic gas with no known useful medical application, which is an unusual thing to find at the centre of a wellness treatment.",
     harm: true,
@@ -513,8 +507,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Commercial gut microbiome testing",
     grade: "D",
     type: "Test",
-    // DRAFT verdict: not in the source documents. Needs review.
-    verdict: "Describes one stool sample; no validated basis for diet advice",
+    verdict: "Sold as personalized nutrition; the science cannot carry the claims",
     rationale:
       "Sequencing a stool sample tells you what was in that stool sample. Turning that into personalized nutrition advice requires validated thresholds linking specific taxa to specific outcomes, and those do not exist. Results are unstable between samples, between labs, and between sequencing methods. The underlying science is genuinely exciting and genuinely early, and nothing about it currently supports a consumer report that tells you which foods to eat.",
     lastReviewed: REVIEWED,
@@ -524,8 +517,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "IV NAD+ infusions",
     grade: "D",
     type: "Therapy",
-    // DRAFT verdict: not in the source documents. Needs review.
-    verdict: "No trial data; inherits the null results of the oral precursors",
+    verdict: "No trial data, and the oral version already failed its endpoints",
     rationale:
       "There is no trial data for intravenous NAD+ at all. What there is instead is a clean inference: the cheap oral precursors demonstrably raise NAD+, and raising NAD+ did not improve the endpoints that were tested. Raising the same molecule faster inherits that failure rather than escaping it. Infusions also carry line-associated risk and several hours of chair time, for a mechanism whose downstream benefit has already come back null.",
     citation: "See the oral NAD+ row above for the trial evidence.",
@@ -584,8 +576,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Commercial stem cell infusions for aging",
     grade: "D",
     type: "Therapy",
-    // DRAFT verdict: not in the source documents. Needs review.
-    verdict: "Unapproved, uncharacterized products with serious reported harms",
+    verdict: "Unapproved and uncharacterized; serious adverse events reported",
     rationale:
       "No stem cell product is approved for aging, and the preparations sold at cash-pay clinics are not characterized in any way a laboratory would recognize: cell count, viability and identity vary between vials and between clinics. Serious adverse events have been reported, including infections and, in the case of intraocular injections, blindness. The FDA has taken enforcement action against clinics in this space. This is an unapproved biologic sold on a premise that has not been tested in the population receiving it.",
     citation: "FDA warnings and enforcement actions regarding unapproved stem cell products.",
@@ -597,8 +588,7 @@ export const scorecard: ScorecardEntry[] = [
     name: "Young plasma transfusion",
     grade: "D",
     type: "Therapy",
-    // DRAFT verdict: not in the source documents. Needs review.
-    verdict: "Its own literature points the other way; the FDA has warned against it",
+    verdict: "No controlled human data; FDA warned against it in 2019",
     rationale:
       "The parabiosis literature is real and interesting, and it does not say what this product claims. The strongest version of that work suggests the benefit comes from diluting something in old plasma rather than from adding something in young plasma, which is an argument for removal rather than infusion. No controlled human trial supports young plasma for aging. The FDA issued a safety alert in 2019 warning consumers against it, and transfusion carries its own risks, which are acceptable when there is an indication and not when there is not.",
     citation: "FDA safety alert on young donor plasma infusions, February 2019.",
