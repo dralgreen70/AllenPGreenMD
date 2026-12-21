@@ -58,12 +58,12 @@ const CREDENTIALS = [
   "Co-author, Old Blood, New Life",
 ]
 
-// href is omitted where the piece is not written yet; the card renders without a link.
-const START_HERE: { kicker: string; title: string; sub: string; href?: string }[] = [
+const START_HERE: { kicker: string; title: string; sub: string; href: string }[] = [
   {
     kicker: "Flagship essay",
     title: "500 plasma exchanges later: what the evidence actually supports",
     sub: "The honest account from inside the treatment room.",
+    href: "/blog/500-plasma-exchanges-later",
   },
   {
     kicker: "Methodology",
@@ -75,6 +75,7 @@ const START_HERE: { kicker: string; title: string; sub: string; href?: string }[
     kicker: "Lab medicine",
     title: "Two clocks, one blood draw: a pathologist's audit of biological age tests",
     sub: "What these tests can tell you, and why they disagree.",
+    href: "/blog/two-clocks-one-blood-draw",
   },
 ]
 
@@ -255,21 +256,12 @@ export default function Home() {
         <p className="v2-section-lede v2-start-lede">New here? These explain how I think.</p>
         <div className="v2-grid">
           {START_HERE.map((card) => {
-            const inner = (
-              <>
+            return (
+              <Link key={card.title} href={card.href} className="v2-card">
                 <span className="v2-kicker v2-kicker-sm">{card.kicker}</span>
                 <span className="v2-card-title">{card.title}</span>
                 <span className="v2-card-sub">{card.sub}</span>
-              </>
-            )
-            return card.href ? (
-              <Link key={card.title} href={card.href} className="v2-card">
-                {inner}
               </Link>
-            ) : (
-              <div key={card.title} className="v2-card">
-                {inner}
-              </div>
             )
           })}
         </div>
