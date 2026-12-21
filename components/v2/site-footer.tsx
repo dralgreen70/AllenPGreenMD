@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { discoveryHref } from "@/lib/links"
 
-/** Footer for the redesigned pages. Address and phone moved here from the old Clinical practice block. */
+/** Site-wide footer, rendered once by app/(main)/layout.tsx. Address and phone moved here from the old Clinical practice block. */
 export function V2Footer() {
   return (
     <footer className="v2-footer">
@@ -11,9 +11,7 @@ export function V2Footer() {
           <a href="tel:+14154486839">(415) 448-6839</a> ·{" "}
           <a href={discoveryHref("v2-footer")} target="_blank" rel="noopener">
             Book a Discovery Call
-          </a>{" "}
-          · <Link href="/providers">For Providers</Link> ·{" "}
-          <Link href="/media-kit">Press Kit</Link>
+          </a>
         </span>
         <span className="v2-footer-social">
           <a href="https://x.com/AllenPGreenMD" target="_blank" rel="noopener">X</a>
@@ -21,6 +19,10 @@ export function V2Footer() {
           <a href="https://www.linkedin.com/in/allen-green-md/" target="_blank" rel="noopener">LinkedIn</a>
         </span>
       </div>
+      <nav aria-label="Footer" className="v2-footer-links">
+        <Link href="/providers">For Providers</Link>
+        <Link href="/media-kit">Press Kit</Link>
+      </nav>
       <p className="v2-footer-disclosure">
         Disclosure: Dr. Green is Associate Medical Director at Global Apheresis, which offers
         therapeutic plasma exchange. Evidence grades on this site are his own and are not paid

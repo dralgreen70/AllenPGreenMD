@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Script from "next/script"
 import { discoveryHref } from "@/lib/links"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 
 export const metadata: Metadata = {
   title: "Contact Dr. Allen P. Green | Therapeutic Plasma Exchange",
@@ -75,7 +76,8 @@ export default function ContactPage() {
           }),
         }}
       />
-      <main>
+      {/* v2-chrome: first-section spacing under the in-flow site header (globals.css). */}
+      <main className="v2-chrome">
         {/* ===== HEADER ===== */}
         <section className="site-section" style={{ background: "var(--bg)" }}>
           <div className="site-container">
@@ -195,6 +197,7 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
+      <V2NewsletterBand source="contact" />
     </>
   )
 }

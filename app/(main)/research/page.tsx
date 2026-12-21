@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { V2Header } from "@/components/v2/site-header"
 import { V2NewsletterBand } from "@/components/v2/newsletter-band"
-import { V2Footer } from "@/components/v2/site-footer"
 import Script from "next/script"
 import { discoveryHref } from "@/lib/links"
 
@@ -257,8 +255,7 @@ export default function ResearchPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allenpgreenmd.com"},{"@type":"ListItem","position":2,"name":"Research","item":"https://allenpgreenmd.com/research"}]}) }}
       />
-      <V2Header active="research" />
-      {/* v2-chrome swaps the sitewide navbar, newsletter and footer for the v2 shell (globals.css). */}
+      {/* v2-chrome: first-section spacing under the in-flow site header (globals.css). */}
       <main className="v2-chrome">
         {/* ===== SECTION 1: HERO ===== */}
         <section className="tpe-hero" id="intro">
@@ -630,7 +627,6 @@ export default function ResearchPage() {
         </section>
       </main>
       <V2NewsletterBand source="research" />
-      <V2Footer />
     </>
   )
 }

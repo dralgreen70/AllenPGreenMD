@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Script from "next/script"
 import { affiliateHref } from "@/lib/links"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 
 export const metadata: Metadata = {
   title: "TPE Training and Certification for Clinics | Dr. Green",
@@ -138,7 +139,8 @@ export default function ProvidersPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allenpgreenmd.com"},{"@type":"ListItem","position":2,"name":"For Providers","item":"https://allenpgreenmd.com/providers"}]}) }}
       />
-      <main>
+      {/* v2-chrome: first-section spacing under the in-flow site header (globals.css). */}
+      <main className="v2-chrome">
         {/* ===== SECTION 1: HERO ===== */}
         <section className="tpe-hero" id="intro">
           <div className="tpe-hero-inner">
@@ -637,6 +639,7 @@ export default function ProvidersPage() {
           </div>
         </section>
       </main>
+      <V2NewsletterBand source="providers" />
     </>
   )
 }

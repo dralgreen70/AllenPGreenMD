@@ -5,9 +5,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Script from "next/script"
 import { NewsletterInline } from "@/components/newsletter-inline"
-import { V2Header } from "@/components/v2/site-header"
 import { V2NewsletterBand } from "@/components/v2/newsletter-band"
-import { V2Footer } from "@/components/v2/site-footer"
 import { BookCallout } from "@/components/book-callout"
 import { affiliateHref, discoveryHref } from "@/lib/links"
 import { EvidenceCard } from "@/components/evidence/evidence-card"
@@ -285,8 +283,7 @@ export default async function BlogPostPage({
 
   return (
     <>
-    <V2Header active="blog" />
-    {/* v2-chrome swaps the sitewide navbar, newsletter and footer for the v2 shell (globals.css). */}
+    {/* v2-chrome: first-section spacing under the in-flow site header (globals.css). */}
     <main className="post-page v2-chrome">
       <Script
         id={`schema-article-${slug}`}
@@ -574,7 +571,6 @@ export default async function BlogPostPage({
       </div>
     </main>
     <V2NewsletterBand source={`post-${slug}`} />
-    <V2Footer />
     </>
   )
 }

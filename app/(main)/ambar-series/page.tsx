@@ -3,6 +3,7 @@ import Link from "next/link"
 import Image from "next/image"
 import Script from "next/script"
 import { discoveryHref } from "@/lib/links"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 
 export const metadata: Metadata = {
   title: "The AMBAR Series | Allen P. Green, M.D.",
@@ -79,7 +80,9 @@ const stats = [
 
 export default function AmbarSeriesPage() {
   return (
-    <main>
+    <>
+    {/* v2-chrome: first-section spacing under the in-flow site header (globals.css). */}
+    <main className="v2-chrome">
       <Script
         id="schema-breadcrumb"
         type="application/ld+json"
@@ -345,5 +348,7 @@ export default function AmbarSeriesPage() {
         </div>
       </section>
     </main>
+    <V2NewsletterBand source="ambar-series" />
+    </>
   )
 }

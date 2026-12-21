@@ -2,8 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { GRADE_ORDER, GRADE_SCALE } from "@/content/evidence/scorecard"
 import { GradeBadge } from "@/components/evidence/scorecard-ui"
-import { V2Header } from "@/components/v2/site-header"
-import { V2Footer } from "@/components/v2/site-footer"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 
 const PAGE_URL = "https://allenpgreenmd.com/evidence/methodology"
 const TITLE = "How I Grade the Evidence Scorecard | Dr. Green"
@@ -33,8 +32,8 @@ export const metadata: Metadata = {
 
 export default function MethodologyPage() {
   return (
+    <>
     <main className="post-page v2-page v2-method">
-      <V2Header active="evidence" />
       <header className="post-hero">
         <div className="post-hero-inner">
           <p className="label-text ev-hero-eyebrow">
@@ -171,7 +170,8 @@ export default function MethodologyPage() {
           </p>
         </div>
       </article>
-      <V2Footer />
     </main>
+    <V2NewsletterBand source="methodology" />
+    </>
   )
 }

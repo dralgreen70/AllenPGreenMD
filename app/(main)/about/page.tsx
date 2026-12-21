@@ -4,6 +4,7 @@ import Link from "next/link"
 import Script from "next/script"
 import { Ticker } from "@/components/ticker"
 import { discoveryHref } from "@/lib/links"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 
 export const metadata: Metadata = {
   title: "Allen P. Green, MD | Therapeutic Plasma Exchange Specialist",
@@ -173,7 +174,8 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allenpgreenmd.com"},{"@type":"ListItem","position":2,"name":"Dr. Green","item":"https://allenpgreenmd.com/about"}]}) }}
       />
-      <main>
+      {/* v2-chrome: first-section spacing under the in-flow site header (globals.css). */}
+      <main className="v2-chrome">
         {/* ===== SECTION 1: HERO ===== */}
         <section className="about-hero">
           <div className="about-hero-inner">
@@ -607,6 +609,7 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
+      <V2NewsletterBand source="about" />
     </>
   )
 }

@@ -10,8 +10,6 @@ import {
 } from "@/content/evidence/scorecard"
 import { GradeBadge } from "@/components/evidence/scorecard-ui"
 import { EvidenceIndex } from "@/components/evidence/evidence-index"
-import { V2Header } from "@/components/v2/site-header"
-import { V2Footer } from "@/components/v2/site-footer"
 import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 
 // Rows link to their blog post only once it is published; scheduled posts
@@ -53,7 +51,6 @@ export default function EvidencePage() {
 
   return (
     <main className="v2-page">
-      <V2Header active="evidence" />
 
       <section className="v2-section v2-ev-intro">
         <p className="v2-kicker v2-ev-eyebrow">Last reviewed {longDate(latestReview())}</p>
@@ -115,7 +112,6 @@ export default function EvidencePage() {
 
       <V2NewsletterBand source="evidence" />
 
-      <V2Footer />
     </main>
   )
 }

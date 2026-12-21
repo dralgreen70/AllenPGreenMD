@@ -1,8 +1,10 @@
-import { Navbar } from "@/components/navbar"
-import { SiteFooter } from "@/components/site-footer"
 import { ClientInit } from "@/components/client-init"
-import { NewsletterSitewide } from "@/components/newsletter-sitewide"
+import { V2Header } from "@/components/v2/site-header"
+import { V2Footer } from "@/components/v2/site-footer"
 
+// Site-wide chrome. The previous header, footer and newsletter band
+// (components/navbar.tsx, site-footer.tsx, newsletter-sitewide.tsx) are kept,
+// unreferenced, so this can be reverted by restoring them here.
 export default function MainLayout({
   children,
 }: {
@@ -11,10 +13,9 @@ export default function MainLayout({
   return (
     <>
       <ClientInit />
-      <Navbar />
+      <V2Header />
       {children}
-      <NewsletterSitewide />
-      <SiteFooter />
+      <V2Footer />
     </>
   )
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { BOOK, KINDLE } from "@/lib/book"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 
 const TITLE = "Press Kit | Old Blood, New Life | Dr. Green"
 
@@ -160,7 +161,9 @@ function SectionHeading({ children }: { children: string }) {
 
 export default function MediaKitPage() {
   return (
-    <main>
+    <>
+    {/* v2-chrome: first-section spacing under the in-flow site header (globals.css). */}
+    <main className="v2-chrome">
       {/* ===== HEADER ===== */}
       <section className="site-section">
         <div className="site-container">
@@ -415,5 +418,7 @@ export default function MediaKitPage() {
         </div>
       </section>
     </main>
+    <V2NewsletterBand source="media-kit" />
+    </>
   )
 }

@@ -10,6 +10,7 @@ import {
   REVIEW_URL,
 } from "@/lib/book"
 import { BookBuyLink } from "@/components/book-buy-link"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 
 const DESCRIPTION =
   "A new book on the history and science of therapeutic plasma exchange, by Allen P. Green, MD and Dobri Kiprov, MD. Paperback $18.99 and Kindle $9.99, out now."
@@ -117,7 +118,8 @@ export default function BookPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(bookSchema) }}
       />
-      <main>
+      {/* v2-chrome: first-section spacing under the in-flow site header (globals.css). */}
+      <main className="v2-chrome">
         {/* ===== HERO ===== */}
         <section className="site-section">
           <div className="site-container">
@@ -154,6 +156,9 @@ export default function BookPage() {
                     Get it on Kindle
                   </BookBuyLink>
                 </div>
+                <p className="book-press-link">
+                  <Link href="/media-kit">Press and podcast kit &rarr;</Link>
+                </p>
               </div>
             </div>
           </div>
@@ -275,6 +280,7 @@ export default function BookPage() {
           </div>
         </section>
       </main>
+      <V2NewsletterBand source="book" />
     </>
   )
 }

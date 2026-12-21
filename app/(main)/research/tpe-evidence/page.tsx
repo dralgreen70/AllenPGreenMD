@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { V2Header } from "@/components/v2/site-header"
 import { V2NewsletterBand } from "@/components/v2/newsletter-band"
-import { V2Footer } from "@/components/v2/site-footer"
 import { discoveryHref } from "@/lib/links"
 
 export const metadata: Metadata = {
@@ -224,8 +222,7 @@ export default function TpeEvidencePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
       />
-      <V2Header active="tpe" />
-      {/* v2-chrome swaps the sitewide navbar, newsletter and footer for the v2 shell (globals.css). */}
+      {/* v2-chrome: first-section spacing under the in-flow site header (globals.css). */}
       <main className="v2-chrome">
         {/* ===== HERO ===== */}
         <section className="tpe-hero" id="intro">
@@ -371,7 +368,6 @@ export default function TpeEvidencePage() {
         </section>
       </main>
       <V2NewsletterBand source="tpe-evidence" />
-      <V2Footer />
     </>
   )
 }

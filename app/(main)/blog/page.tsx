@@ -4,9 +4,7 @@ import Link from "next/link"
 import Script from "next/script"
 import type { Metadata } from "next"
 import { discoveryHref } from "@/lib/links"
-import { V2Header } from "@/components/v2/site-header"
 import { V2NewsletterBand } from "@/components/v2/newsletter-band"
-import { V2Footer } from "@/components/v2/site-footer"
 
 const BLOG_TITLE = "Reference Range: Longevity Evidence Checked"
 
@@ -65,8 +63,7 @@ export default function BlogPage() {
 
   return (
     <>
-    <V2Header active="blog" />
-    {/* v2-chrome swaps the sitewide navbar, newsletter and footer for the v2 shell (globals.css). */}
+    {/* v2-chrome: first-section spacing under the in-flow site header (globals.css). */}
     <main className="journal-page v2-chrome">
       <Script
         id="schema-breadcrumb"
@@ -329,7 +326,6 @@ export default function BlogPage() {
       </section>
     </main>
     <V2NewsletterBand source="blog" />
-    <V2Footer />
     </>
   )
 }

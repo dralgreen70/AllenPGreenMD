@@ -3,6 +3,7 @@ import Link from "next/link"
 import Script from "next/script"
 import Image from "next/image"
 import { discoveryHref } from "@/lib/links"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 
 const SERIES_DESCRIPTION =
   "Five parts on PFAS forever chemicals: what they are, the evidence of harm, where exposure is highest, weight loss, and fertility. By Allen P. Green, MD."
@@ -144,7 +145,9 @@ export default function PfasSeriesPage() {
   )
 
   return (
-    <main>
+    <>
+    {/* v2-chrome: first-section spacing under the in-flow site header (globals.css). */}
+    <main className="v2-chrome">
       <Script
         id="schema-pfas-series-breadcrumb"
         type="application/ld+json"
@@ -501,5 +504,7 @@ export default function PfasSeriesPage() {
         </div>
       </section>
     </main>
+    <V2NewsletterBand source="pfas-series" />
+    </>
   )
 }

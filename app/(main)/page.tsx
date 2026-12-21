@@ -8,8 +8,6 @@ import { discoveryHref } from "@/lib/links"
 import { FEATURED_PUBLICATIONS } from "@/content/publications"
 import { BookBuyLink } from "@/components/book-buy-link"
 import { EvidenceTeaser } from "@/components/evidence/evidence-teaser"
-import { V2Header } from "@/components/v2/site-header"
-import { V2Footer } from "@/components/v2/site-footer"
 import { V2NewsletterForm } from "@/components/v2/newsletter-form"
 
 /*
@@ -193,7 +191,6 @@ export default function Home() {
           }),
         }}
       />
-      <V2Header />
 
       {/* 2. Hero */}
       <section className="v2-hero">
@@ -399,6 +396,9 @@ export default function Home() {
               <BookBuyLink placement="home-v2-band" className="v2-button-outline">
                 Buy the book
               </BookBuyLink>
+              <Link href="/media-kit" className="v2-band-secondary">
+                Press and podcast kit &rarr;
+              </Link>
             </div>
           </div>
           <div className="v2-band-news">
@@ -413,7 +413,6 @@ export default function Home() {
       </section>
 
       {/* 9. Footer */}
-      <V2Footer />
     </main>
   )
 }
