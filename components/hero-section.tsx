@@ -31,7 +31,7 @@ export function HeroSection() {
           </a>
         </div>
         <p className="hero-call">
-          or call <a href="tel:+14154486839">(415) 448-6839</a>
+          or call <a href="tel:+14159281352">(415) 928-1352</a>
         </p>
         <div className="hero-trust">
           <div className="hero-trust-item">

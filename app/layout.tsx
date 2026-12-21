@@ -86,7 +86,7 @@ export default function RootLayout({
               ],
               contactPoint: {
                 "@type": "ContactPoint",
-                telephone: "+1-415-448-6839",
+                telephone: "+1-415-928-1352",
                 email: "DrGreen@allenpgreenmd.com",
                 contactType: "customer service",
                 areaServed: "US",

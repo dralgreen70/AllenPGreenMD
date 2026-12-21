@@ -9,7 +9,7 @@ export function V2Footer() {
       <div className="v2-footer-row">
         <span>
           Global Apheresis · 655 Redwood Highway, Suite 370, Mill Valley, CA 94941 ·{" "}
-          <a href="tel:+14154486839">(415) 448-6839</a> ·{" "}
+          <a href="tel:+14159281352">(415) 928-1352</a> ·{" "}
           <a href={discoveryHref("v2-footer")} target="_blank" rel="noopener">
             Book a Discovery Call
           </a>

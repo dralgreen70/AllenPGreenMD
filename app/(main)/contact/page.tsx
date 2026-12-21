@@ -106,8 +106,8 @@ export default function ContactPage() {
             >
               <div style={cardStyle}>
                 <span style={labelStyle}>Call</span>
-                <a href="tel:+14154486839" style={valueStyle}>
-                  (415) 448-6839
+                <a href="tel:+14159281352" style={valueStyle}>
+                  (415) 928-1352
                 </a>
                 <span style={{ fontSize: "0.9rem", color: "var(--text-secondary)" }}>
                   Monday&ndash;Friday, 8:00 AM &ndash; 5:00 PM PT
