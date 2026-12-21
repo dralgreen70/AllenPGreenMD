@@ -1,5 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { V2Header } from "@/components/v2/site-header"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
+import { V2Footer } from "@/components/v2/site-footer"
 import Script from "next/script"
 import { TrainingCallout } from "@/components/training-callout"
 import { discoveryHref } from "@/lib/links"
@@ -207,7 +210,9 @@ export default function TpePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allenpgreenmd.com"},{"@type":"ListItem","position":2,"name":"What Is TPE?","item":"https://allenpgreenmd.com/tpe"}]}) }}
       />
-      <main>
+      <V2Header active="tpe" />
+      {/* v2-chrome swaps the sitewide navbar, newsletter and footer for the v2 shell (globals.css). */}
+      <main className="v2-chrome">
         {/* ===== SECTION 1: HERO / INTRO ===== */}
         <section className="tpe-hero" id="intro">
           <div className="tpe-hero-inner">
@@ -316,6 +321,29 @@ export default function TpePage() {
                     properties. Replacing plasma with albumin solution
                     provides active therapeutic benefit, not just
                     dilution, but a biochemical reset.
+                  </p>
+
+                  <p
+                    className="body-lg"
+                    style={{
+                      marginTop: "1.75rem",
+                      paddingLeft: "1rem",
+                      borderLeft: "2px solid var(--accent)",
+                    }}
+                  >
+                    For the studies behind the mechanism, read{" "}
+                    <Link
+                      href="/research/tpe-evidence"
+                      style={{
+                        color: "var(--accent)",
+                        fontWeight: 600,
+                        textDecoration: "underline",
+                        textUnderlineOffset: "3px",
+                      }}
+                    >
+                      The Science of TPE
+                    </Link>
+                    .
                   </p>
                 </div>
               </div>
@@ -680,6 +708,8 @@ export default function TpePage() {
           </div>
         </section>
       </main>
+      <V2NewsletterBand source="tpe" />
+      <V2Footer />
     </>
   )
 }

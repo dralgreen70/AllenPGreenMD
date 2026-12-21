@@ -1,4 +1,10 @@
 import Link from "next/link"
+import { V2NavDropdown } from "@/components/v2/nav-dropdown"
+
+export const PLASMA_EXCHANGE_MENU = [
+  { href: "/tpe", label: "What is TPE?" },
+  { href: "/research/tpe-evidence", label: "The Science of TPE" },
+]
 
 /**
  * Header for the redesigned pages (homepage, /evidence, /evidence/methodology).
@@ -19,7 +25,7 @@ export function V2Header({ active }: { active?: Active }) {
         </Link>
         <div className="v2-nav-links">
           <Link href="/evidence" className={cls("evidence")}>Evidence Scorecard</Link>
-          <Link href="/tpe" className={cls("tpe")}>Plasma Exchange</Link>
+          <V2NavDropdown label="Plasma Exchange" items={PLASMA_EXCHANGE_MENU} active={active === "tpe"} />
           <Link href="/blog" className={cls("blog")}>Blog</Link>
           <Link href="/research" className={cls("research")}>Research</Link>
           <Link href="/book" className={cls("book")}>The Book</Link>

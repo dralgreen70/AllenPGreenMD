@@ -1241,10 +1241,13 @@ details[open] .tpe-faq-chevron { transform: rotate(180deg); }
 
 /* Pages that render <main class="v2-page"> use the new header and footer, so
    the sitewide chrome from app/(main)/layout.tsx is hidden on those pages only. */
-body:has(.v2-page) .site-nav,
-body:has(.v2-page) .nav-overlay,
-body:has(.v2-page) .site-footer,
-body:has(.v2-page) .newsletter-sitewide { display: none !important; }
+body:has(.v2-page, .v2-chrome) .site-nav,
+body:has(.v2-page, .v2-chrome) .nav-overlay,
+body:has(.v2-page, .v2-chrome) .site-footer,
+body:has(.v2-page, .v2-chrome) .newsletter-sitewide { display: none !important; }
+/* Legacy pages wearing the v2 shell: the hero no longer sits under a fixed navbar. */
+.v2-chrome > .tpe-hero:first-child { padding-top: 5rem; }
+@media (max-width: 768px) { .v2-chrome > .tpe-hero:first-child { padding-top: 3rem; } }
 
 .v2-page { position: relative; z-index: 1; color: var(--text); background: var(--bg); line-height: 1.5; }
 .v2-page a.v2-link, .v2-page .v2-hero-call a, .v2-footer a { color: var(--accent); text-decoration: none; }
@@ -1259,6 +1262,21 @@ body:has(.v2-page) .newsletter-sitewide { display: none !important; }
 .v2-nav-link { color: var(--text); }
 .v2-nav-link:hover { color: var(--accent); }
 .v2-nav-link.is-active { color: var(--accent); font-weight: 600; }
+/* Plasma Exchange dropdown (components/v2/nav-dropdown.tsx) */
+.v2-dropdown { position: relative; }
+.v2-dropdown-trigger { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: inherit; }
+.v2-dropdown-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.v2-dropdown-arrow { width: 10px; height: 10px; transition: transform 0.2s ease; }
+.v2-dropdown-menu { position: absolute; top: 100%; left: -16px; z-index: 50; min-width: 220px; padding: 8px 0; margin-top: 10px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(12,26,42,0.08); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; }
+.v2-dropdown-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.v2-dropdown-menu a { display: block; padding: 10px 16px; color: var(--text); white-space: nowrap; }
+.v2-dropdown-menu a:hover, .v2-dropdown-menu a:focus-visible { background: var(--bg-alt); color: var(--accent); }
+.v2-dropdown.is-open .v2-dropdown-menu { opacity: 1; visibility: visible; transform: none; }
+.v2-dropdown.is-open .v2-dropdown-arrow { transform: rotate(180deg); }
+@media (hover: hover) and (min-width: 769px) {
+  .v2-dropdown:hover .v2-dropdown-menu, .v2-dropdown:focus-within .v2-dropdown-menu { opacity: 1; visibility: visible; transform: none; }
+  .v2-dropdown:hover .v2-dropdown-arrow { transform: rotate(180deg); }
+}
 
 /* Type */
 .v2-kicker { font-family: 'JetBrains Mono', ui-monospace, monospace; margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }

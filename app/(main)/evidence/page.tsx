@@ -12,7 +12,7 @@ import { GradeBadge } from "@/components/evidence/scorecard-ui"
 import { EvidenceIndex } from "@/components/evidence/evidence-index"
 import { V2Header } from "@/components/v2/site-header"
 import { V2Footer } from "@/components/v2/site-footer"
-import { V2NewsletterForm } from "@/components/v2/newsletter-form"
+import { V2NewsletterBand } from "@/components/v2/newsletter-band"
 
 // Rows link to their blog post only once it is published; scheduled posts
 // appear on the same revalidate window as the blog routes. See lib/blog.ts.
@@ -113,21 +113,7 @@ export default function EvidencePage() {
         <EvidenceIndex publishedSlugs={publishedSlugs} />
       </section>
 
-      <div className="v2-band">
-        <div className="v2-band-inner v2-band-inner-ev">
-          <div className="v2-band-news">
-            <p className="v2-kicker v2-kicker-sm v2-kicker-light">The newsletter</p>
-            <h2 className="v2-band-h2 v2-band-h2-lg">Reference Range</h2>
-            <p className="v2-band-text v2-band-text-lg">
-              Grades change when the evidence changes. Subscribe and I will tell you which ones
-              moved and why. Join and read Chapter 14 of Old Blood, New Life free.
-            </p>
-          </div>
-          <div className="v2-band-formcol">
-            <V2NewsletterForm source="evidence" tone="dark" label="Get Reference Range" />
-          </div>
-        </div>
-      </div>
+      <V2NewsletterBand source="evidence" />
 
       <V2Footer />
     </main>
