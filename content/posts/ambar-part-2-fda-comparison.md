@@ -160,7 +160,7 @@ The following efficacy comparison draws on data presented at the ASFA 2024 confe
 </tr>
 <tr>
 <td>Donanemab</td>
-<td>1,182</td>
+<td>1,736</td>
 <td class="post-ct-effect-yellow">40%</td>
 <td class="post-ct-effect-yellow">32%</td>
 <td class="post-ct-effect-yellow">37%</td>
@@ -181,7 +181,7 @@ The following efficacy comparison draws on data presented at the ASFA 2024 confe
 <span class="post-comparison-legend-item"><span class="post-comparison-legend-swatch post-comparison-legend-yellow"></span> 25–49% effect</span>
 <span class="post-comparison-legend-item"><span class="post-comparison-legend-swatch post-comparison-legend-green"></span> 50–80% effect</span>
 </div>
-<div class="post-comparison-caption">Source: Ace Alzheimer Center Barcelona, "Alzheimer's disease, current treatments and the role of Plasma exchange," ASFA 2024. Effect sizes represent slowing of decline vs. placebo. AMBAR data: Boada et al., Alzheimer's &amp; Dementia 2020. Lecanemab: van Dyck et al., NEJM 2023. Donanemab: Sims et al., JAMA 2023. ARIA rates vary by APOE4 status and dose.</div>
+<div class="post-comparison-caption">Source: Ace Alzheimer Center Barcelona, "Alzheimer's disease, current treatments and the role of Plasma exchange," ASFA 2024. Effect sizes represent slowing of decline vs. placebo. AMBAR data: Boada et al., Alzheimer's &amp; Dementia 2020. Lecanemab: van Dyck et al., NEJM 2023. Donanemab: Sims et al., JAMA 2023; effect sizes are from the 1,182 patients with low/medium tau, not the full trial of 1,736. ARIA rates vary by APOE4 status and dose.</div>
 </div>
 
 **Several observations jump out:**
@@ -192,7 +192,7 @@ This is particularly striking for the CDR-Sum of Boxes, where AMBAR's 71% effect
 
 **2. Sample size context**
 
-AMBAR was considerably smaller (322 patients) than the antibody trials (1,182-1,795 patients). Smaller studies generally have more variable results, so the fact that AMBAR showed larger effects despite smaller size suggests a robust treatment effect.
+AMBAR was considerably smaller (322 patients) than the antibody trials (1,638-1,795 patients). Smaller studies generally have more variable results, so the fact that AMBAR showed larger effects despite smaller size suggests a robust treatment effect.
 
 **3. Safety advantage**
 
